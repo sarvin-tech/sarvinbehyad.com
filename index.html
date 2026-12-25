@@ -1,0 +1,2389 @@
+<!doctype html>
+<!--
+   ____    ____
+  / ___|  | __ )
+  \___ \  |  _ \
+   ___) | | |_) |
+  |____/  |____/
+
+  Designed & engineered by Sarvin Behyad — https://sarvinbehyad.com
+  © 2026 Sarvin Behyad. All rights reserved.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content="Hand-crafted by Sarvin Behyad" />
+    <title>Sarvin Behyad — Senior Full-Stack Engineer &amp; Founder of ASAMENTIS</title>
+    <meta
+      name="description"
+      content="Sarvin Behyad is a senior full-stack engineer in Ankara, Türkiye, with about 10 years of building software. Founder of ASAMENTIS. TypeScript, React/Next.js, Node.js, Python."
+    />
+    <link rel="canonical" href="https://sarvinbehyad.com/" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Sarvin Behyad" />
+    <meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f8f5ef'/%3E%3Crect x='4.5' y='4.5' width='55' height='55' rx='10' fill='none' stroke='%23a1794a' stroke-width='1'/%3E%3Ctext x='32' y='42.5' text-anchor='middle' font-family='Didot,Bodoni 72,Georgia,Times New Roman,serif' font-size='28' letter-spacing='-1' fill='%231a1916'%3ESB%3C/text%3E%3C/svg%3E"
+    />
+    <script>
+      /* Designed & engineered by Sarvin Behyad — https://sarvinbehyad.com */
+      (function () {
+        var d = document.documentElement, l = "en", nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+        try {
+          var s = localStorage.getItem("sb-lang");
+          l = s === "en" || s === "tr" ? s : /^tr/i.test(nav) ? "tr" : "en";
+        } catch (e) {
+          l = /^tr/i.test(nav) ? "tr" : "en";
+        }
+        d.lang = l;
+        d.classList.add("x-js");
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sarvin Behyad",
+        "url": "https://sarvinbehyad.com/",
+        "image": "https://sarvinbehyad.com/sarvin-hero.png",
+        "jobTitle": "Senior Full-Stack Engineer",
+        "email": "mailto:sarvin@sarvinbehyad.com",
+        "worksFor": { "@type": "Organization", "name": "ASAMENTIS", "url": "https://asamentis.com" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Ankara", "addressCountry": "TR" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Islamic Azad University, Tabriz" },
+        "knowsLanguage": ["en", "tr", "fa"],
+        "knowsAbout": ["TypeScript", "React", "Next.js", "Node.js", "Python", "FastAPI", "PostgreSQL", "Supabase"],
+        "sameAs": ["https://github.com/sarvin-tech"]
+      }
+    </script>
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Sarvin Behyad" />
+    <meta property="og:title" content="Sarvin Behyad — Senior Full-Stack Engineer &amp; Founder of ASAMENTIS" />
+    <meta
+      property="og:description"
+      content="Sarvin Behyad is a senior full-stack engineer in Ankara, Türkiye, with about 10 years of building software. Founder of ASAMENTIS. TypeScript, React/Next.js, Node.js, Python."
+    />
+    <meta property="og:url" content="https://sarvinbehyad.com/" />
+    <meta property="og:image" content="https://sarvinbehyad.com/sarvin-hero.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:image:alt" content="A warm oak desk with a laptop by a window at golden hour, overlooking the Ankara skyline" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sarvin Behyad — Senior Full-Stack Engineer &amp; Founder of ASAMENTIS" />
+    <meta
+      name="twitter:description"
+      content="Senior full-stack engineer in Ankara, Türkiye. Founder of ASAMENTIS. TypeScript, React/Next.js, Node.js, Python."
+    />
+    <meta name="twitter:image" content="https://sarvinbehyad.com/sarvin-hero.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="hero.css" />
+    <style>
+      /* Designed & engineered by Sarvin Behyad — https://sarvinbehyad.com */
+      :root {
+        /* Ivory, warm stone and near-black, with one champagne accent. */
+        --text-primary: light-dark(#1a1916, #f1ede5);
+        --text-secondary: light-dark(#6b6559, #a8a296);
+        --text-primary-on: light-dark(#f8f5ef, #15140f);
+        --fill-primary: light-dark(#1a1916, #f1ede5);
+        --fill-primary-on: light-dark(#f8f5ef, #15140f);
+        --fill-tertiary: light-dark(#efeadf, #211f1a);
+        --stroke-primary: light-dark(#1a191633, #f1ede533);
+        --stroke-secondary: light-dark(#1a191617, #f1ede517);
+        --hover-wash: light-dark(#1a19160a, #f1ede50a);
+        --page-max: 1240px;
+        --gutter: clamp(20px, 5vw, 56px);
+        --x-serif: "Instrument Serif", "Iowan Old Style", "Hoefler Text", Georgia, serif;
+        --x-gold: light-dark(#7f5c31, #cfae79);
+        --x-gold-wash: light-dark(#a1794a1f, #cfae7926);
+        --x-rule: 1px solid var(--stroke-secondary);
+        --x-dur: 620ms;
+      }
+      body {
+        font-feature-settings: "ss01", "cv05";
+      }
+      .x-page {
+        padding-block: 0 0;
+        gap: 0;
+      }
+      .x-main {
+        gap: 0;
+      }
+
+      /* Language */
+      :root[lang="en"] [lang="tr"],
+      :root[lang="tr"] [lang="en"] {
+        display: none !important;
+      }
+
+      /* Masthead */
+      .x-top {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 30;
+        color: var(--text-primary);
+        background: color-mix(in srgb, var(--fill-primary-on) 94%, transparent);
+        -webkit-backdrop-filter: blur(18px) saturate(1.2);
+        backdrop-filter: blur(18px) saturate(1.2);
+        border-bottom: 1px solid transparent;
+        transition:
+          background-color 360ms var(--ease-out),
+          color 360ms var(--ease-out),
+          border-color 360ms var(--ease-out);
+      }
+      .x-top[data-stuck="1"] {
+        color: var(--text-primary);
+        background: color-mix(in srgb, var(--fill-primary-on) 90%, transparent);
+        -webkit-backdrop-filter: blur(18px) saturate(1.2);
+        backdrop-filter: blur(18px) saturate(1.2);
+        border-bottom-color: var(--stroke-secondary);
+      }
+      .x-top__in {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        max-width: var(--page-max);
+        height: 64px;
+        margin: 0 auto;
+        padding-inline: var(--gutter);
+      }
+      .x-mark {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--tap);
+        font: 400 22px / 1 var(--x-serif);
+        letter-spacing: -0.01em;
+        color: inherit;
+        text-decoration: none;
+      }
+      .x-right {
+        display: flex;
+        align-items: center;
+        gap: clamp(14px, 2.6vw, 36px);
+      }
+      .x-topnav {
+        display: flex;
+        gap: clamp(14px, 2.4vw, 32px);
+        align-items: center;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-4px);
+        transition:
+          opacity 360ms var(--ease-out),
+          transform 360ms var(--ease-out),
+          visibility 0s linear 360ms;
+      }
+      .x-top[data-stuck="1"] .x-topnav {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition:
+          opacity 360ms var(--ease-out),
+          transform 360ms var(--ease-out),
+          visibility 0s;
+      }
+      .x-topnav a {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--tap);
+        font: 400 var(--size-caption) / 1 var(--sans);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: color var(--dur-quick) ease;
+      }
+      .x-lang {
+        display: flex;
+        align-items: center;
+        font: 400 var(--size-caption) / 1 var(--sans);
+        letter-spacing: 0.14em;
+      }
+      .x-lang span {
+        opacity: 0.4;
+      }
+      .x-lang button {
+        min-width: var(--tap);
+        min-height: var(--tap);
+        padding: 0 4px;
+        border: 0;
+        background: none;
+        font: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+        opacity: 0.55;
+        cursor: pointer;
+        transition: opacity var(--dur-quick) ease;
+      }
+      .x-lang button:hover,
+      .x-lang button[aria-pressed="true"] {
+        opacity: 1;
+      }
+      .x-lang button[aria-pressed="true"] {
+        text-decoration: underline;
+        text-decoration-color: var(--x-gold);
+        text-underline-offset: 5px;
+      }
+      .x-topnav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 12px;
+        height: 1px;
+        background: var(--x-gold);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 420ms var(--ease-out);
+      }
+      .x-topnav a:hover,
+      .x-topnav a:focus-visible {
+        color: var(--text-primary);
+      }
+      .x-topnav a:hover::after,
+      .x-topnav a[aria-current="true"]::after {
+        transform: scaleX(1);
+      }
+      @media (max-width: 479px) {
+        .x-top__in {
+          gap: 12px;
+        }
+        .x-right {
+          gap: 12px;
+        }
+        .x-topnav {
+          gap: 12px;
+        }
+        .x-top[data-stuck="1"] .x-mark .x-mark__full {
+          display: none;
+        }
+        /* Stuck on phones: the switch shrinks to one button for the other language */
+        .x-top[data-stuck="1"] .x-lang span,
+        .x-top[data-stuck="1"] .x-lang button[aria-pressed="true"] {
+          display: none;
+        }
+        .x-top[data-stuck="1"] .x-lang button {
+          padding: 0;
+          opacity: 1;
+        }
+        .x-topnav a {
+          letter-spacing: 0.08em;
+        }
+      }
+      @media (min-width: 480px) {
+        .x-mark__short {
+          display: none;
+        }
+      }
+      @media (max-width: 479px) {
+        .x-top:not([data-stuck="1"]) .x-mark__short {
+          display: none;
+        }
+        .x-top[data-stuck="1"] .x-mark__short {
+          display: inline;
+        }
+      }
+
+      /* Hero */
+      .x-hero {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        align-content: end;
+        min-height: max(520px, min(calc(92svh - 64px), 820px));
+        margin: 64px calc(50% - 50vw) 0;
+        background-color: #1c1813;
+        padding: 64px max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter))) clamp(32px, 5vw, 64px);
+        overflow: hidden;
+        color: #f6f2ea;
+      }
+      .x-hero {
+        padding-bottom: clamp(64px, 6.4vw, 88px);
+      }
+      /* Hero field: hand-written WebGL flow field + a 2D system graph above it */
+      .x-hero {
+        background:
+          radial-gradient(120% 90% at 78% 18%, #241d15 0%, #15120e 46%, #0d0b08 100%);
+        background-color: #15120e;
+      }
+      .x-field,
+      .x-graph,
+      .x-hero__still {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .x-hero__still {
+        z-index: -4;
+        object-fit: cover;
+        object-position: 50% 50%;
+        opacity: 0.9;
+      }
+      .x-field {
+        z-index: -3;
+        opacity: 0;
+        transition: opacity 1600ms ease;
+      }
+      .x-graph {
+        z-index: -2;
+        opacity: 0;
+        transition: opacity 2200ms ease 300ms;
+      }
+      .x-field.is-on,
+      .x-graph.is-on {
+        opacity: 1;
+      }
+      .x-hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+          linear-gradient(to top, rgb(13 11 8 / 0.82) 0%, rgb(13 11 8 / 0.42) 34%, rgb(13 11 8 / 0) 66%),
+          linear-gradient(to right, rgb(13 11 8 / 0.5) 0%, rgb(13 11 8 / 0) 58%);
+      }
+      /* Name: split-letter rise, text painted from the first frame */
+      .x-name {
+        display: block;
+      }
+      .x-name .x-w {
+        display: inline-block;
+        white-space: nowrap;
+      }
+      .x-name .x-l {
+        display: inline-block;
+        animation: x-rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+        animation-delay: calc(var(--i) * 34ms);
+      }
+      @keyframes x-rise {
+        from {
+          opacity: 0.18;
+          transform: translate3d(0, 0.32em, 0) rotate(2deg);
+          filter: blur(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+          filter: none;
+        }
+      }
+
+      /* Section headings: a soft scroll-linked wipe */
+      .x-mask {
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--p, 1) * 140% - 40%), transparent calc(var(--p, 1) * 140%));
+        mask-image: linear-gradient(90deg, #000 calc(var(--p, 1) * 140% - 40%), transparent calc(var(--p, 1) * 140%));
+        transform: translate3d(calc((1 - var(--p, 1)) * -14px), 0, 0);
+      }
+
+      /* Selected work: a live card that trails the cursor */
+      .x-peek {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 25;
+        width: 280px;
+        padding: 18px 20px 16px;
+        border: 1px solid rgb(207 174 121 / 0.38);
+        border-radius: var(--r-s);
+        background:
+          radial-gradient(140% 100% at 100% 0%, rgb(207 174 121 / 0.14), transparent 60%),
+          #15120e;
+        color: #f1ede5;
+        box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.55);
+        pointer-events: none;
+        opacity: 0;
+        transform: translate3d(-999px, -999px, 0);
+        transition: opacity 260ms var(--ease-out);
+        will-change: transform, opacity;
+      }
+      .x-peek.is-on {
+        opacity: 1;
+      }
+      .x-peek__top,
+      .x-peek__host {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font: 400 12px / 1.4 "Geist Mono", ui-monospace, monospace;
+        letter-spacing: 0.04em;
+        color: #b9b0a0;
+      }
+      .x-peek__live::before {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        margin-right: 7px;
+        border-radius: 50%;
+        background: #cfae79;
+        box-shadow: 0 0 0 3px rgb(207 174 121 / 0.2);
+        vertical-align: 1px;
+      }
+      .x-peek__name {
+        margin-top: 14px;
+        font: 400 30px / 1.05 var(--x-serif);
+        letter-spacing: -0.015em;
+      }
+      .x-peek__stack {
+        margin: 14px 0 0;
+        padding: 12px 0 0;
+        list-style: none;
+        border-top: 1px solid rgb(241 237 229 / 0.12);
+        font: 400 12px / 1.8 "Geist Mono", ui-monospace, monospace;
+        color: #e7dcc8;
+      }
+      .x-peek__stack li::before {
+        content: "→ ";
+        color: #cfae79;
+      }
+      .x-peek__host {
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid rgb(241 237 229 / 0.12);
+      }
+
+      /* Library band between Experience and Contact */
+      .x-bandwrap {
+        padding-block: 0 clamp(56px, 8vw, 120px);
+      }
+      .x-hero__still[hidden] {
+        display: none;
+      }
+      .x-bandwrap {
+        padding-block: 0 clamp(48px, 7vw, 104px);
+      }
+
+      .x-hero h1 {
+        text-shadow: 0 1px 28px rgb(14 12 9 / 0.35);
+      }
+
+      /* About: editorial blueprint, gentle parallax */
+      .x-plate {
+        grid-column: 1 / -1;
+        margin: clamp(12px, 2vw, 28px) 0 0;
+      }
+      .x-plate__frame {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 21 / 9;
+        border-radius: var(--r-s);
+        background: var(--fill-tertiary);
+      }
+      .x-plate__frame img {
+        position: absolute;
+        left: 0;
+        top: -9%;
+        width: 100%;
+        height: 118%;
+        object-fit: cover;
+        object-position: 58% 50%;
+        transform: translate3d(0, var(--py, 0px), 0) scale(1.01);
+        will-change: transform;
+      }
+      .x-plate figcaption {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 12px;
+        font: 400 var(--size-caption) / 1.5 var(--sans);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+      }
+      .x-plate figcaption em {
+        font: italic 400 15px / 1.4 var(--x-serif);
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--x-gold);
+      }
+      @media (max-width: 599px) {
+        .x-plate__frame {
+          aspect-ratio: 4 / 3;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .x-name .x-l {
+          animation: none;
+        }
+        .x-field,
+        .x-graph {
+          transition: none;
+        }
+        .x-mask {
+          -webkit-mask-image: none;
+          mask-image: none;
+          transform: none;
+        }
+        .x-peek {
+          transition: none;
+        }
+        .x-plate__frame img {
+          transform: none;
+        }
+      }
+      .x-hero__eyebrow {
+        font: 400 var(--size-meta) / 1 var(--sans);
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #e7dcc8;
+      }
+      .x-hero h1 {
+        margin: clamp(16px, 2.4vw, 28px) 0 0;
+        font: 400 clamp(52px, 12.5vw, 148px) / 0.92 var(--x-serif);
+        letter-spacing: -0.025em;
+        text-indent: -0.035em; /* optical: pull the S flush to the rule */
+      }
+      .x-hero__line {
+        margin-top: clamp(14px, 2vw, 22px);
+        font: 400 clamp(19px, 2.3vw, 30px) / 1.25 var(--x-serif);
+        letter-spacing: -0.01em;
+        color: #f6f2ea;
+      }
+      .x-hero__sub {
+        margin-top: 14px;
+        max-width: 48ch;
+        font: var(--weight-regular) clamp(15px, 1.25vw, 17px) / 1.55 var(--sans);
+        color: #ded7ca;
+      }
+      .x-hero__foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 20px;
+        margin-top: clamp(24px, 3.4vw, 40px);
+      }
+      .x-hero__meta {
+        font: 400 var(--size-meta) / 1.4 var(--sans);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #cfc7b8;
+      }
+      @media (min-width: 900px) {
+        .x-hero__meta {
+          margin-left: auto;
+          text-align: right;
+        }
+      }
+
+      /* Buttons */
+      .x-btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .x-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: var(--tap);
+        padding: 0 26px;
+        border: 1px solid currentColor;
+        border-radius: 999px;
+        font: 500 var(--size-small) / 1 var(--sans);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: inherit;
+        background: transparent;
+        transition:
+          background-color var(--dur-quick) ease,
+          color var(--dur-quick) ease,
+          border-color var(--dur-quick) ease,
+          transform var(--dur-quick) ease;
+      }
+      .x-btn span {
+        transition: transform 320ms var(--ease-out);
+      }
+      .x-btn:hover span {
+        transform: translateX(4px);
+      }
+      .x-btn--solid {
+        background: #f6f2ea;
+        color: #15140f;
+        border-color: #f6f2ea;
+      }
+      .x-btn--solid:hover {
+        background: var(--x-gold);
+        border-color: var(--x-gold);
+        color: #15140f;
+      }
+      .x-btn--ghost:hover {
+        background: rgb(246 242 234 / 0.12);
+      }
+      .x-btn--ink {
+        border-color: var(--stroke-primary);
+        color: var(--text-primary);
+      }
+      .x-btn--ink:hover {
+        background: var(--fill-primary);
+        color: var(--fill-primary-on);
+        border-color: var(--fill-primary);
+      }
+
+      /* Sections */
+      .x-sec {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+        gap: clamp(22px, 3vw, 40px) clamp(32px, 6vw, 96px);
+        padding-block: clamp(64px, 9vw, 136px);
+        border-top: var(--x-rule);
+        scroll-margin-top: 84px;
+      }
+      .x-sec__head {
+        position: sticky;
+        top: 96px;
+        align-self: start;
+      }
+      .x-num {
+        font: 400 var(--size-meta) / 1 var(--sans);
+        letter-spacing: 0.22em;
+        color: var(--x-gold);
+      }
+      .x-sec__head h2 {
+        margin-top: 12px;
+        font: 400 clamp(28px, 3.4vw, 42px) / 1.05 var(--x-serif);
+        letter-spacing: -0.015em;
+      }
+      .x-sec__kicker {
+        margin-top: 10px;
+        max-width: 26ch;
+        font: var(--type-small);
+        line-height: 1.55;
+        color: var(--text-secondary);
+      }
+      @media (max-width: 839px) {
+        .x-sec {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .x-sec__head {
+          position: static;
+        }
+      }
+
+      /* Editorial prose */
+      .x-lede {
+        font: 400 clamp(22px, 2.6vw, 34px) / 1.28 var(--x-serif);
+        letter-spacing: -0.012em;
+        max-width: 24ch;
+      }
+      .x-lede em {
+        font-style: italic;
+        color: var(--x-gold);
+      }
+      .x-body {
+        display: grid;
+        gap: 18px;
+        max-width: 62ch;
+        margin-top: 26px;
+        font: var(--weight-regular) var(--size-prose) / 1.65 var(--sans);
+        color: var(--text-secondary);
+      }
+      .x-body strong {
+        color: var(--text-primary);
+        font-weight: var(--weight-medium);
+      }
+      .x-pulls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0;
+        margin-top: 36px;
+        border-top: var(--x-rule);
+      }
+      .x-pull {
+        flex: 1 1 180px;
+        padding: 18px 20px 18px 0;
+        border-bottom: var(--x-rule);
+      }
+      .x-pull dt {
+        font: 400 var(--size-caption) / 1 var(--sans);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+      }
+      .x-pull dd {
+        margin: 10px 0 0;
+        font: 400 clamp(20px, 2vw, 26px) / 1.1 var(--x-serif);
+      }
+
+      /* Work */
+      .x-works {
+        display: grid;
+        border-top: var(--x-rule);
+      }
+      .x-work {
+        position: relative;
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 4px clamp(14px, 2vw, 28px);
+        padding: clamp(22px, 2.6vw, 32px) 0;
+        border-bottom: var(--x-rule);
+        transition: border-color var(--dur-quick) ease;
+      }
+      .x-work::before {
+        content: "";
+        position: absolute;
+        inset: 0 calc(var(--gutter) * -0.4);
+        background: var(--x-gold-wash);
+        opacity: 0;
+        transition: opacity 360ms var(--ease-out);
+        pointer-events: none;
+      }
+      .x-work:hover::before,
+      .x-work:focus-within::before {
+        opacity: 1;
+      }
+      .x-work__idx {
+        font: 400 var(--size-caption) / 1.9 var(--sans);
+        letter-spacing: 0.16em;
+        color: var(--text-secondary);
+      }
+      .x-work h3 {
+        font: 400 clamp(26px, 3vw, 38px) / 1.08 var(--x-serif);
+        letter-spacing: -0.015em;
+      }
+      .x-work__idx {
+        transition:
+          color var(--dur-quick) ease,
+          transform 420ms var(--ease-out);
+      }
+      .x-work:hover .x-work__idx {
+        color: var(--x-gold);
+        transform: translateX(4px);
+      }
+      .x-work h3 a {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--tap);
+        color: inherit;
+        text-decoration: none;
+      }
+      .x-work h3 a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+      .x-work h3 .x-arrow {
+        display: inline-block;
+        margin-left: 10px;
+        font-family: var(--sans);
+        font-size: 0.42em;
+        vertical-align: 0.5em;
+        color: var(--x-gold);
+        opacity: 0;
+        transform: translate(-6px, 4px);
+        transition:
+          opacity 320ms var(--ease-out),
+          transform 320ms var(--ease-out);
+      }
+      .x-work:hover h3 .x-arrow,
+      .x-work:focus-within h3 .x-arrow {
+        opacity: 1;
+        transform: none;
+      }
+      .x-work__desc {
+        margin-top: 12px;
+        max-width: 62ch;
+        font: var(--weight-regular) var(--size-body) / 1.6 var(--sans);
+        color: var(--text-secondary);
+      }
+      .x-work__stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 10px;
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .x-work__stack li {
+        font: 400 var(--size-caption) / 1 var(--sans);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        padding: 7px 12px;
+        border: 1px solid var(--stroke-secondary);
+        border-radius: 999px;
+      }
+      .x-work__host {
+        display: inline-block;
+        margin-top: 14px;
+        font: 400 var(--size-meta) / 1 var(--sans);
+        letter-spacing: 0.06em;
+        color: var(--text-secondary);
+      }
+      @media (max-width: 599px) {
+        .x-work {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 10px;
+        }
+      }
+
+      /* Expertise */
+      .x-cols {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+        gap: 0 clamp(20px, 3vw, 40px);
+      }
+      .x-col {
+        padding: 22px 0 26px;
+        border-top: 1px solid var(--stroke-primary);
+      }
+      .x-col h3 {
+        font: 400 clamp(19px, 1.7vw, 23px) / 1.15 var(--x-serif);
+        letter-spacing: -0.01em;
+      }
+      .x-col ul {
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .x-col li {
+        padding: 7px 0;
+        font: var(--weight-regular) var(--size-small) / 1.5 var(--sans);
+        color: var(--text-secondary);
+      }
+
+      /* Experience */
+      .x-rows {
+        display: grid;
+        border-top: var(--x-rule);
+      }
+      .x-row {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 6px clamp(16px, 3vw, 40px);
+        padding: clamp(20px, 2.2vw, 28px) 0;
+        border-bottom: var(--x-rule);
+      }
+      .x-row__when {
+        font: 400 var(--size-meta) / 1.5 var(--sans);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--x-gold);
+      }
+      .x-row h3 {
+        font: 400 clamp(20px, 2.1vw, 27px) / 1.15 var(--x-serif);
+        letter-spacing: -0.01em;
+      }
+      .x-row p {
+        margin-top: 8px;
+        max-width: 56ch;
+        font: var(--weight-regular) var(--size-body) / 1.6 var(--sans);
+        color: var(--text-secondary);
+      }
+      @media (max-width: 599px) {
+        .x-row {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      /* Contact */
+      .x-contact {
+        border-top: var(--x-rule);
+        padding-block: clamp(64px, 10vw, 150px) clamp(40px, 6vw, 80px);
+      }
+      .x-contact h2 {
+        max-width: 18ch;
+        font: 400 clamp(34px, 6.6vw, 82px) / 1.02 var(--x-serif);
+        letter-spacing: -0.028em;
+        text-indent: -0.02em;
+      }
+      .x-contact h2 em {
+        font-style: italic;
+        color: var(--x-gold);
+      }
+      .x-mailto {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--tap);
+        margin-top: clamp(26px, 3.4vw, 42px);
+        font: 400 clamp(20px, 2.6vw, 32px) / 1.2 var(--x-serif);
+        letter-spacing: -0.01em;
+        color: var(--text-primary);
+        text-decoration: none;
+        background-image: linear-gradient(var(--x-gold), var(--x-gold));
+        background-size: 100% 1px;
+        background-position: 0 100%;
+        background-repeat: no-repeat;
+        transition: background-size 420ms var(--ease-out);
+        padding-bottom: 4px;
+      }
+      .x-mailto:hover {
+        background-size: 100% 2px;
+      }
+      .x-elsewhere {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 28px;
+        margin-top: clamp(28px, 3.6vw, 44px);
+        padding: 0;
+        list-style: none;
+      }
+      .x-elsewhere a {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--tap);
+        font: 400 var(--size-small) / 1 var(--sans);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: color var(--dur-quick) ease;
+      }
+      .x-elsewhere a:hover {
+        color: var(--x-gold);
+      }
+
+      /* Footer */
+      .x-foot {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px 24px;
+        padding: 26px 0 40px;
+        border-top: var(--x-rule);
+        font: 400 var(--size-caption) / 1.6 var(--sans);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+      }
+      .x-foot a {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--tap);
+        margin-block: -12px;
+        color: inherit;
+        text-decoration: none;
+      }
+      .x-foot a:hover {
+        color: var(--x-gold);
+      }
+      .x-foot__credit {
+        margin-top: 2px;
+        letter-spacing: 0.02em;
+        text-transform: none;
+        font-style: italic;
+      }
+
+      /* Reveals */
+      .x-js [data-reveal] {
+        opacity: 0;
+        transform: translateY(16px);
+        transition:
+          opacity var(--x-dur) var(--ease-out),
+          transform var(--x-dur) var(--ease-out);
+        transition-delay: var(--d, 0ms);
+      }
+      .x-js [data-reveal].is-in {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .x-js [data-reveal] {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .x-btn span,
+        .x-work h3,
+        .x-topnav a::after {
+          transition: none;
+        }
+      }
+      :focus-visible {
+        outline: 2px solid var(--x-gold);
+        outline-offset: 4px;
+      }
+      .x-hero :focus-visible {
+        outline-color: #e7d3ae;
+      }
+      .x-skip {
+        position: absolute;
+        left: 12px;
+        top: -100px;
+        z-index: 40;
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--tap);
+        padding: 0 18px;
+        border-radius: 999px;
+        background: var(--fill-primary);
+        color: var(--fill-primary-on);
+        font: 500 var(--size-small) / 1 var(--sans);
+        text-decoration: none;
+      }
+      .x-skip:focus {
+        top: 12px;
+      }
+
+      /* Print: a one-page CV */
+      .x-print-only {
+        display: none;
+      }
+      @media print {
+        @page {
+          size: A4;
+          margin: 13mm 15mm;
+        }
+        :root {
+          color-scheme: light;
+          --text-primary: #111;
+          --text-secondary: #444;
+          --stroke-secondary: #ccc;
+          --stroke-primary: #999;
+          --x-gold: #7a5a32;
+        }
+        html,
+        body {
+          background: #fff !important;
+          font-size: 9pt;
+        }
+        .x-top,
+        .x-skip,
+        .x-hero img,
+        .x-field,
+        .x-graph,
+        .x-peek,
+        .x-bandwrap,
+        .x-plate,
+        .x-hero::after,
+        .x-btns,
+        .x-sec__kicker,
+        .x-lede,
+        .x-pulls,
+        .x-work::before,
+        .x-work .x-arrow,
+        .x-foot a,
+        .x-contact h2 {
+          display: none !important;
+        }
+        .x-print-only {
+          display: block;
+        }
+        .x-js [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        .x-page {
+          max-width: none;
+          padding: 0;
+        }
+        .x-hero {
+          min-height: 0;
+          margin: 0;
+          padding: 0 0 8pt;
+          color: #111;
+          border-bottom: 1px solid #999;
+        }
+        .x-hero__eyebrow {
+          display: none;
+        }
+        .x-hero h1 {
+          margin: 0;
+          font-size: 30pt;
+        }
+        .x-hero__line {
+          margin-top: 4pt;
+          font-size: 13pt;
+          color: #111;
+        }
+        .x-hero__sub {
+          margin-top: 4pt;
+          max-width: none;
+          font-size: 9pt;
+          color: #444;
+        }
+        .x-hero__foot {
+          margin-top: 4pt;
+        }
+        .x-hero__meta {
+          margin: 0;
+          text-align: left;
+          color: #444;
+          font-size: 8pt;
+        }
+        .x-sec {
+          grid-template-columns: 26mm minmax(0, 1fr);
+          gap: 0 6mm;
+          padding: 7pt 0;
+          break-inside: avoid;
+        }
+        .x-sec__head {
+          position: static;
+        }
+        .x-num {
+          display: none;
+        }
+        .x-sec__head h2 {
+          margin: 0;
+          font-size: 12pt;
+        }
+        .x-body {
+          margin: 0;
+          gap: 3pt;
+          max-width: none;
+          font-size: 8.6pt;
+          line-height: 1.4;
+        }
+        .x-work {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0;
+          padding: 3.5pt 0;
+          break-inside: avoid;
+        }
+        .x-work__idx {
+          display: none;
+        }
+        .x-work h3 {
+          font-size: 11pt;
+          transform: none !important;
+        }
+        .x-work__desc {
+          margin-top: 1pt;
+          max-width: none;
+          font-size: 8.4pt;
+          line-height: 1.35;
+        }
+        .x-work__stack {
+          margin-top: 2pt;
+          gap: 0 6pt;
+        }
+        .x-work__stack li {
+          padding: 0;
+          border: 0;
+          font-size: 7pt;
+        }
+        .x-work__host {
+          margin-top: 1pt;
+          font-size: 7.5pt;
+        }
+        .x-cols {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 0 4mm;
+        }
+        .x-col {
+          padding: 3pt 0 0;
+        }
+        .x-col h3 {
+          font-size: 10pt;
+        }
+        .x-col ul {
+          margin-top: 2pt;
+        }
+        .x-col li {
+          padding: 0.5pt 0;
+          font-size: 8pt;
+          line-height: 1.3;
+        }
+        .x-row {
+          grid-template-columns: 30mm minmax(0, 1fr);
+          padding: 3pt 0;
+        }
+        .x-row h3 {
+          font-size: 10.5pt;
+        }
+        .x-row p {
+          margin-top: 0;
+          font-size: 8.4pt;
+        }
+        .x-row__when {
+          font-size: 7.5pt;
+        }
+        .x-contact {
+          padding: 7pt 0 0;
+        }
+        .x-mailto {
+          margin: 0;
+          font-size: 12pt;
+          background: none;
+        }
+        .x-elsewhere {
+          margin-top: 2pt;
+          gap: 0 14pt;
+        }
+        .x-elsewhere a {
+          min-height: 0;
+          font-size: 8pt;
+          color: #111;
+        }
+        .x-elsewhere a::after {
+          content: " " attr(data-print);
+          text-transform: none;
+          letter-spacing: 0;
+          color: #444;
+        }
+        .x-foot {
+          padding: 6pt 0 0;
+          font-size: 7pt;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page x-page" id="top">
+      <a class="x-skip" href="#main"><span lang="en">Skip to content</span><span lang="tr">İçeriğe geç</span></a>
+      <header class="x-top" id="masthead">
+        <div class="x-top__in">
+          <a class="x-mark" href="#top" aria-label="Sarvin Behyad"
+            ><span class="x-mark__full">Sarvin Behyad</span><span class="x-mark__short" aria-hidden="true">SB</span></a
+          >
+          <div class="x-right">
+            <nav class="x-topnav" id="topnav" aria-label="Sections">
+              <a href="#work"><span lang="en">Work</span><span lang="tr">Çalışmalar</span></a>
+              <a href="#about"><span lang="en">About</span><span lang="tr">Hakkında</span></a>
+              <a href="#contact"><span lang="en">Contact</span><span lang="tr">İletişim</span></a>
+            </nav>
+            <div class="x-lang" role="group" aria-label="Language / Dil">
+              <button type="button" data-set-lang="en" aria-pressed="true" aria-label="English">EN</button
+              ><span aria-hidden="true">/</span
+              ><button type="button" data-set-lang="tr" aria-pressed="false" aria-label="Türkçe">TR</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main x-main" id="main">
+        <section class="x-hero" aria-labelledby="name">
+          <img class="x-hero__still" id="still" src="sb-hero-library.webp" alt="" loading="lazy" decoding="async" width="1920" height="1072" hidden />
+          <canvas class="x-field" id="field" aria-hidden="true"></canvas>
+          <canvas class="x-graph" id="graph" aria-hidden="true"></canvas>
+          <p class="x-hero__eyebrow" data-reveal><span lang="en">Ankara · Software</span><span lang="tr">Ankara · Yazılım</span></p>
+          <h1 id="name" aria-label="Sarvin Behyad">
+            <span class="x-name" aria-hidden="true"
+              ><span class="x-w"
+                ><span class="x-l" style="--i: 0">S</span><span class="x-l" style="--i: 1">a</span
+                ><span class="x-l" style="--i: 2">r</span><span class="x-l" style="--i: 3">v</span
+                ><span class="x-l" style="--i: 4">i</span><span class="x-l" style="--i: 5">n</span></span
+              > <span class="x-w"
+                ><span class="x-l" style="--i: 7">B</span><span class="x-l" style="--i: 8">e</span
+                ><span class="x-l" style="--i: 9">h</span><span class="x-l" style="--i: 10">y</span
+                ><span class="x-l" style="--i: 11">a</span><span class="x-l" style="--i: 12">d</span></span
+              ></span
+            >
+          </h1>
+          <p class="x-hero__line" data-reveal style="--d: 120ms">
+            <span lang="en">Senior full-stack engineer. Founder of ASAMENTIS.</span
+            ><span lang="tr">Kıdemli full-stack mühendis. ASAMENTIS’in kurucusu.</span>
+          </p>
+          <p class="x-hero__sub" data-reveal style="--d: 180ms">
+            <span lang="en"
+              >I design and ship complete software products — architecture to deployment — for teams that need
+              it to work the first time.</span
+            ><span lang="tr"
+              >Mimariden canlıya geçişe kadar eksiksiz yazılım ürünleri tasarlayıp hayata geçiriyorum; ilk
+              seferde çalışması gereken işler için.</span
+            >
+          </p>
+          <div class="x-hero__foot">
+            <div class="x-btns" data-reveal style="--d: 240ms">
+              <a class="x-btn x-btn--solid" href="mailto:sarvin@sarvinbehyad.com"
+                ><span lang="en">Start a project</span><span lang="tr">Proje başlatın</span>
+                <span aria-hidden="true">→</span></a
+              >
+              <a class="x-btn x-btn--ghost" href="#work"
+                ><span lang="en">View work</span><span lang="tr">Çalışmaları görün</span>
+                <span aria-hidden="true">↓</span></a
+              >
+            </div>
+            <p class="x-hero__meta" data-reveal style="--d: 300ms">
+              <span lang="en">Ankara, Türkiye · Working worldwide, remote</span
+              ><span lang="tr">Ankara, Türkiye · Dünya genelinde, uzaktan</span>
+            </p>
+          </div>
+        </section>
+
+        <section class="x-sec" id="about" aria-labelledby="about-h">
+          <div class="x-sec__head">
+            <p class="x-num" aria-hidden="true">01</p>
+            <h2 id="about-h" class="x-mask"><span lang="en">About</span><span lang="tr">Hakkında</span></h2>
+            <p class="x-sec__kicker">
+              <span lang="en">Ten years of shipping, and a practice built on what happens after launch.</span
+              ><span lang="tr">On yıllık üretim ve lansmandan sonrasına odaklanan bir çalışma anlayışı.</span>
+            </p>
+          </div>
+          <div>
+            <p class="x-lede" data-reveal>
+              <span lang="en">Software that holds up <em>on the days it is tested</em>.</span
+              ><span lang="tr">Asıl sınandığı günlerde <em>ayakta kalan</em> yazılım.</span>
+            </p>
+            <div class="x-body" data-reveal style="--d: 80ms">
+              <p lang="en">
+                I’ve been building software for about ten years: freelance from 2016, and since 2026 running my
+                own software company, <strong>ASAMENTIS</strong>, in Ankara.
+              </p>
+              <p lang="tr">
+                Yaklaşık on yıldır yazılım geliştiriyorum: 2016’dan bu yana serbest olarak, 2026’dan itibaren de
+                Ankara’da kendi yazılım şirketim <strong>ASAMENTIS</strong>’i yönetiyorum.
+              </p>
+              <p lang="en">
+                I’m known for the reliability work most teams skip — <strong>idempotency</strong>, retries,
+                recovery after lost responses, audit trails, and real end-to-end tests.
+              </p>
+              <p lang="tr">
+                Çoğu ekibin atladığı güvenilirlik işleriyle tanınırım: <strong>idempotency</strong>, yeniden
+                deneme mekanizmaları, kaybolan yanıtların ardından toparlanma, denetim kayıtları ve gerçek
+                uçtan uca testler.
+              </p>
+              <p lang="en">
+                I work in English and Turkish, async-first and in writing: decisions recorded, scope written down,
+                progress visible without a standing meeting.
+              </p>
+              <p lang="tr">
+                İngilizce ve Türkçe çalışırım; asenkron ve yazılı iletişimi esas alırım. Kararlar kayıt altında,
+                kapsam yazılı, ilerleme ise toplantıya gerek kalmadan görünür.
+              </p>
+            </div>
+            <dl class="x-pulls" data-reveal style="--d: 140ms">
+              <div class="x-pull">
+                <dt><span lang="en">Based in</span><span lang="tr">Konum</span></dt>
+                <dd>Ankara, Türkiye</dd>
+              </div>
+              <div class="x-pull">
+                <dt><span lang="en">Building since</span><span lang="tr">Üretiyorum</span></dt>
+                <dd><span lang="en">2016</span><span lang="tr">2016’dan beri</span></dd>
+              </div>
+              <div class="x-pull">
+                <dt><span lang="en">Company</span><span lang="tr">Şirket</span></dt>
+                <dd>ASAMENTIS</dd>
+              </div>
+              <div class="x-pull">
+                <dt><span lang="en">Working in</span><span lang="tr">Çalışma dilleri</span></dt>
+                <dd>EN · TR</dd>
+              </div>
+            </dl>
+          </div>
+          <figure class="x-plate" data-reveal>
+            <div class="x-plate__frame" id="plate">
+              <img
+                src="sb-about-blueprint.webp"
+                alt="A system blueprint drawn in gold ink, with a brass compass and a fountain pen resting on the paper"
+                data-alt-tr="Altın mürekkeple çizilmiş bir sistem planı; kâğıdın üzerinde pirinç bir pergel ve dolma kalem"
+                loading="lazy"
+                decoding="async"
+                width="1376"
+                height="700"
+              />
+            </div>
+            <figcaption>
+              <span lang="en">Architecture first</span><span lang="tr">Önce mimari</span>
+              <em lang="en">Design first, then code.</em><em lang="tr">Önce tasarım, sonra kod.</em>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="x-sec" id="work" aria-labelledby="work-h">
+          <div class="x-sec__head">
+            <p class="x-num" aria-hidden="true">02</p>
+            <h2 id="work-h" class="x-mask"><span lang="en">Selected work</span><span lang="tr">Seçili çalışmalar</span></h2>
+            <p class="x-sec__kicker">
+              <span lang="en">Products and tools, each built end to end.</span
+              ><span lang="tr">Her biri uçtan uca geliştirilmiş ürünler ve araçlar.</span>
+            </p>
+          </div>
+          <div class="x-works">
+            <article class="x-work" data-reveal>
+              <p class="x-work__idx" aria-hidden="true">i</p>
+              <div>
+                <h3>
+                  <a href="https://tryclinicos.com" target="_blank" rel="noopener"
+                    >ClinicOS<span class="x-arrow" aria-hidden="true">↗</span></a
+                  >
+                </h3>
+                <p class="x-work__desc" lang="en">
+                  WhatsApp-first operations platform for dental clinics: patient intake routed to a staff queue,
+                  with follow-ups and reminders in four languages — TR, EN, AR, RU.
+                </p>
+                <p class="x-work__desc" lang="tr">
+                  Diş klinikleri için WhatsApp odaklı operasyon platformu: hasta başvuruları personel kuyruğuna
+                  yönlendirilir; takip mesajları ve hatırlatmalar dört dilde gider — TR, EN, AR, RU.
+                </p>
+                <ul class="x-work__stack" aria-label="Stack">
+                  <li>Next.js</li><li>TypeScript</li><li>Supabase / PostgreSQL</li><li>Twilio</li>
+                </ul>
+                <span class="x-work__host">tryclinicos.com</span>
+              </div>
+            </article>
+
+            <article class="x-work" data-reveal>
+              <p class="x-work__idx" aria-hidden="true">ii</p>
+              <div>
+                <h3>
+                  <a href="https://github.com/sarvin-tech/shipguard" target="_blank" rel="noopener"
+                    >shipguard<span class="x-arrow" aria-hidden="true">↗</span></a
+                  >
+                </h3>
+                <p class="x-work__desc" lang="en">
+                  Open-source security scanner for Supabase, Firebase and Next.js apps. Finds leaked service-role
+                  keys, tables without row-level security, open Firebase rules and unsigned webhooks — with file,
+                  line and fix. Scans a 30,871-file monorepo in about 1.1 s.
+                </p>
+                <p class="x-work__desc" lang="tr">
+                  Supabase, Firebase ve Next.js uygulamaları için açık kaynak güvenlik tarayıcısı. Sızdırılmış
+                  service-role anahtarlarını, row-level security’si olmayan tabloları, açık Firebase kurallarını ve
+                  imzasız webhook’ları dosya, satır ve çözüm önerisiyle bulur. 30.871 dosyalık bir monorepo’yu
+                  yaklaşık 1,1 saniyede tarar.
+                </p>
+                <ul class="x-work__stack" aria-label="Stack">
+                  <li>TypeScript</li><li>Node.js</li>
+                </ul>
+                <span class="x-work__host">github.com/sarvin-tech/shipguard</span>
+              </div>
+            </article>
+
+            <article class="x-work" data-reveal>
+              <p class="x-work__idx" aria-hidden="true">iii</p>
+              <div>
+                <h3>
+                  <a href="https://clausepilot-pearl.vercel.app" target="_blank" rel="noopener"
+                    >ClausePilot<span class="x-arrow" aria-hidden="true">↗</span></a
+                  >
+                </h3>
+                <p class="x-work__desc" lang="en">
+                  Contract intelligence: extracts obligations, renewal dates and notice windows, with risk scoring
+                  and a JSON API.
+                </p>
+                <p class="x-work__desc" lang="tr">
+                  Sözleşme analizi: yükümlülükleri, yenileme tarihlerini ve bildirim sürelerini çıkarır; risk
+                  puanlaması ve JSON API sunar.
+                </p>
+                <ul class="x-work__stack" aria-label="Stack">
+                  <li>Next.js</li><li>React</li><li>Zod</li>
+                </ul>
+                <span class="x-work__host">clausepilot-pearl.vercel.app</span>
+              </div>
+            </article>
+
+            <article class="x-work" data-reveal>
+              <p class="x-work__idx" aria-hidden="true">iv</p>
+              <div>
+                <h3>Invoice Bridge</h3>
+                <p class="x-work__desc" lang="en">
+                  ERP integration that reconciles receipts after a lost response and blocks duplicate submissions.
+                </p>
+                <p class="x-work__desc" lang="tr">
+                  Yanıt kaybolduğunda makbuz mutabakatını sağlayan ve mükerrer gönderimleri engelleyen ERP
+                  entegrasyonu.
+                </p>
+                <ul class="x-work__stack" aria-label="Stack">
+                  <li>Python</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="x-work" data-reveal>
+              <p class="x-work__idx" aria-hidden="true">v</p>
+              <div>
+                <h3>
+                  <a href="https://github.com/sarvin-tech" target="_blank" rel="noopener"
+                    ><span lang="en">Reference builds</span><span lang="tr">Referans projeler</span
+                    ><span class="x-arrow" aria-hidden="true">↗</span></a
+                  >
+                </h3>
+                <p class="x-work__desc" lang="en">
+                  A bilingual EN/TR booking site with one Zod schema shared by client and server (31 tests), and a
+                  Telegram operations bot with reminders and rate limiting (32 tests).
+                </p>
+                <p class="x-work__desc" lang="tr">
+                  İstemci ve sunucunun tek bir Zod şemasını paylaştığı iki dilli (EN/TR) rezervasyon sitesi (31
+                  test) ve hatırlatmalar ile hız sınırlaması içeren bir Telegram operasyon botu (32 test).
+                </p>
+                <ul class="x-work__stack" aria-label="Stack">
+                  <li>Zod</li><li>Telegram</li>
+                </ul>
+                <span class="x-work__host">github.com/sarvin-tech</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="x-sec" id="expertise" aria-labelledby="expertise-h">
+          <div class="x-sec__head">
+            <p class="x-num" aria-hidden="true">03</p>
+            <h2 id="expertise-h" class="x-mask"><span lang="en">Expertise</span><span lang="tr">Uzmanlık</span></h2>
+            <p class="x-sec__kicker">
+              <span lang="en">Four disciplines, one owner from first commit to production.</span
+              ><span lang="tr">İlk commit’ten canlıya, dört alan tek elden.</span>
+            </p>
+          </div>
+          <div class="x-cols">
+            <div class="x-col" data-reveal>
+              <h3><span lang="en">Front end</span><span lang="tr">Ön yüz</span></h3>
+              <ul>
+                <li>React</li>
+                <li>Next.js (App Router)</li>
+                <li>TypeScript</li>
+                <li><span lang="en">Multilingual UI</span><span lang="tr">Çok dilli arayüz</span></li>
+              </ul>
+            </div>
+            <div class="x-col" data-reveal style="--d: 70ms">
+              <h3><span lang="en">Backend &amp; APIs</span><span lang="tr">Backend ve API’ler</span></h3>
+              <ul>
+                <li>Node.js</li>
+                <li>Python / FastAPI</li>
+                <li><span lang="en">REST, webhooks, queues</span><span lang="tr">REST, webhook’lar, kuyruklar</span></li>
+                <li>PostgreSQL, Supabase, Prisma</li>
+              </ul>
+            </div>
+            <div class="x-col" data-reveal style="--d: 140ms">
+              <h3><span lang="en">Integrations</span><span lang="tr">Entegrasyonlar</span></h3>
+              <ul>
+                <li>WhatsApp / Twilio</li>
+                <li>Telegram</li>
+                <li><span lang="en">Payments and ERP</span><span lang="tr">Ödeme ve ERP sistemleri</span></li>
+                <li><span lang="en">LLM APIs</span><span lang="tr">LLM API’leri</span></li>
+              </ul>
+            </div>
+            <div class="x-col" data-reveal style="--d: 210ms">
+              <h3><span lang="en">Delivery &amp; quality</span><span lang="tr">Teslimat ve kalite</span></h3>
+              <ul>
+                <li>Docker</li>
+                <li>Vercel, Cloudflare Workers</li>
+                <li>GitHub Actions</li>
+                <li>Playwright, pytest</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="experience" aria-labelledby="experience-h">
+          <div class="x-sec__head">
+            <p class="x-num" aria-hidden="true">04</p>
+            <h2 id="experience-h" class="x-mask"><span lang="en">Experience</span><span lang="tr">Deneyim</span></h2>
+          </div>
+          <ol class="x-rows" style="list-style: none; margin: 0; padding: 0">
+            <li class="x-row" data-reveal>
+              <p class="x-row__when"><span lang="en">2026 – present</span><span lang="tr">2026 – günümüz</span></p>
+              <div>
+                <h3>
+                  <span lang="en">Founder &amp; Lead Engineer</span><span lang="tr">Kurucu ve Baş Mühendis</span>,
+                  ASAMENTIS
+                </h3>
+                <p>Ankara</p>
+              </div>
+            </li>
+            <li class="x-row" data-reveal>
+              <p class="x-row__when">2016 – 2026</p>
+              <div>
+                <h3><span lang="en">Freelance Software Developer</span><span lang="tr">Serbest Yazılım Geliştirici</span></h3>
+                <p>
+                  <span lang="en">Remote client and product work.</span
+                  ><span lang="tr">Uzaktan müşteri ve ürün projeleri.</span>
+                </p>
+              </div>
+            </li>
+            <li class="x-row" data-reveal>
+              <p class="x-row__when">
+                <span lang="en">Education</span><span lang="tr">Eğitim</span> · 2008 – 2014
+              </p>
+              <div>
+                <h3>
+                  <span lang="en">B.Sc. Information Technology</span
+                  ><span lang="tr">Bilgi Teknolojileri, Lisans</span>
+                </h3>
+                <p>
+                  <span lang="en">Islamic Azad University, Tabriz</span
+                  ><span lang="tr">İslami Azad Üniversitesi, Tebriz</span>
+                </p>
+              </div>
+            </li>
+            <li class="x-row" data-reveal>
+              <p class="x-row__when"><span lang="en">Languages</span><span lang="tr">Diller</span></p>
+              <div>
+                <h3>
+                  <span lang="en">English, Turkish, Persian</span><span lang="tr">İngilizce, Türkçe, Farsça</span>
+                </h3>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <div class="x-bandwrap">
+          <figure class="band" data-reveal>
+            <img
+              id="library"
+              src="sb-hero-library.webp"
+              alt="A grand old university library at blue hour, brass lamps glowing beside an open laptop"
+              data-alt-tr="Mavi saatte görkemli, eski bir üniversite kütüphanesi; açık bir dizüstü bilgisayarın yanında parlayan pirinç lambalar"
+              loading="lazy"
+              decoding="async"
+              width="1920"
+              height="1072"
+            />
+            <figcaption>
+              <span lang="en">Blue hour in the library.</span><span lang="tr">Alacakaranlıkta kütüphane.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <section class="x-contact" id="contact" aria-labelledby="contact-h">
+          <p class="x-num" aria-hidden="true">05</p>
+          <h2 id="contact-h" class="x-mask" style="margin-top: 18px">
+            <span lang="en">Have something that <em>must not break</em>? Let’s talk in writing.</span
+            ><span lang="tr">Asla <em>bozulmaması gereken</em> bir işiniz mi var? Yazılı konuşalım.</span>
+          </h2>
+          <a class="x-mailto" href="mailto:sarvin@sarvinbehyad.com" data-reveal style="--d: 80ms"
+            >sarvin@sarvinbehyad.com</a
+          >
+          <ul class="x-elsewhere" data-reveal style="--d: 140ms">
+            <li>
+              <a href="https://github.com/sarvin-tech" target="_blank" rel="noopener me" data-print="github.com/sarvin-tech"
+                >GitHub ↗</a
+              >
+            </li>
+            <li>
+              <a href="https://asamentis.com" target="_blank" rel="noopener" data-print="asamentis.com">ASAMENTIS ↗</a>
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="x-foot">
+        <div>
+          <p>© 2026 Sarvin Behyad · Ankara, Türkiye</p>
+          <p class="x-foot__credit">
+            <span lang="en">Designed &amp; built by Sarvin Behyad</span
+            ><span lang="tr">Tasarım ve geliştirme: Sarvin Behyad</span>
+          </p>
+        </div>
+        <a href="#top"><span lang="en">Back to top</span><span lang="tr">Başa dön</span> ↑</a>
+      </footer>
+    </div>
+    <div class="x-peek" id="peek" aria-hidden="true">
+      <p class="x-peek__top"><span class="x-peek__idx"></span><span class="x-peek__live">200 OK</span></p>
+      <p class="x-peek__name"></p>
+      <ul class="x-peek__stack"></ul>
+      <p class="x-peek__host"><span class="x-peek__url"></span><span>↗</span></p>
+    </div>
+    <script src="site.js"></script>
+    <script>
+      /* Designed & engineered by Sarvin Behyad — https://sarvinbehyad.com */
+      (function () {
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var items = [].slice.call(document.querySelectorAll("[data-reveal]"));
+        if (reduce || !("IntersectionObserver" in window)) {
+          items.forEach(function (el) {
+            el.classList.add("is-in");
+          });
+        } else {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (e) {
+                if (e.isIntersecting) {
+                  e.target.classList.add("is-in");
+                  io.unobserve(e.target);
+                }
+              });
+            },
+            { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+          );
+          items.forEach(function (el) {
+            io.observe(el);
+          });
+        }
+
+        var top = document.getElementById("masthead");
+        var hero = document.querySelector(".x-hero");
+        var ticking = false;
+        var onScroll = function () {
+          ticking = false;
+          var edge = hero ? hero.offsetHeight - 72 : 24;
+          top.setAttribute("data-stuck", window.scrollY > edge ? "1" : "0");
+        };
+        onScroll();
+        window.addEventListener(
+          "scroll",
+          function () {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(onScroll);
+            }
+          },
+          { passive: true }
+        );
+        window.addEventListener("resize", onScroll, { passive: true });
+        top.addEventListener("focusin", function () {
+          top.setAttribute("data-stuck", "1");
+        });
+        top.addEventListener("focusout", function () {
+          setTimeout(onScroll, 0);
+        });
+
+        var desc = {
+          en: "Sarvin Behyad is a senior full-stack engineer in Ankara, Türkiye, with about 10 years of building software. Founder of ASAMENTIS. TypeScript, React/Next.js, Node.js, Python.",
+          tr: "Sarvin Behyad, Ankara’da yaşayan ve yaklaşık 10 yıldır yazılım geliştiren kıdemli bir full-stack mühendis. ASAMENTIS’in kurucusu. TypeScript, React/Next.js, Node.js, Python."
+        };
+        var metaDesc = document.querySelector('meta[name="description"]');
+        var altImgs = [].slice.call(document.querySelectorAll("img[data-alt-tr]"));
+        altImgs.forEach(function (im) {
+          im.setAttribute("data-alt-en", im.getAttribute("alt"));
+        });
+        var navEl = document.getElementById("topnav");
+        var setLang = function (l, save) {
+          document.documentElement.lang = l;
+          if (metaDesc) metaDesc.setAttribute("content", desc[l]);
+          altImgs.forEach(function (im) {
+            im.setAttribute("alt", im.getAttribute(l === "tr" ? "data-alt-tr" : "data-alt-en"));
+          });
+          if (navEl) navEl.setAttribute("aria-label", l === "tr" ? "Bölümler" : "Sections");
+          [].forEach.call(document.querySelectorAll("[data-set-lang]"), function (b) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === l ? "true" : "false");
+          });
+          if (save) {
+            try {
+              localStorage.setItem("sb-lang", l);
+            } catch (e) {}
+          }
+        };
+        setLang(document.documentElement.lang === "tr" ? "tr" : "en", false);
+        [].forEach.call(document.querySelectorAll("[data-set-lang]"), function (b) {
+          b.addEventListener("click", function () {
+            setLang(b.getAttribute("data-set-lang"), true);
+          });
+        });
+
+        var links = [].slice.call(document.querySelectorAll(".x-topnav a"));
+        var targets = links
+          .map(function (a) {
+            return document.querySelector(a.getAttribute("href"));
+          })
+          .filter(Boolean);
+        if ("IntersectionObserver" in window && targets.length) {
+          var spy = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (e) {
+                var link = links[targets.indexOf(e.target)];
+                if (!link) return;
+                if (e.isIntersecting) {
+                  links.forEach(function (l) {
+                    l.removeAttribute("aria-current");
+                  });
+                  link.setAttribute("aria-current", "true");
+                }
+              });
+            },
+            { rootMargin: "-45% 0px -50% 0px" }
+          );
+          targets.forEach(function (t) {
+            spy.observe(t);
+          });
+        }
+
+        /* ------------------------------------------------------------------
+           Hero field — hand-written WebGL: a silk shader under thousands of
+           ivory and champagne particles riding a flow field. The cursor stirs
+           it like a liquid surface; it eases back to calm. Above it, a 2D
+           system graph of the real stack, with pulses that occasionally fail,
+           retry, and land exactly once.
+           ------------------------------------------------------------------ */
+        var heroVisible = true;
+        var fieldCv = document.getElementById("field");
+        var graphCv = document.getElementById("graph");
+        var still = document.getElementById("still");
+        var isPhone = window.matchMedia("(max-width: 699px), (pointer: coarse)").matches;
+        var W = 0, H = 0, DPR = 1, T = 0, lastNow = 0, rafId = 0;
+        var mouse = { x: -9999, y: -9999, vx: 0, vy: 0, px: -9999, py: -9999, stir: 0, on: false };
+        var gl = null, glOk = false;
+
+        /* --- WebGL ---------------------------------------------------------- */
+        var bgProg, ptProg, quadBuf, ptBuf, ptData, N = 0, P = null;
+        var compile = function (type, src) {
+          var sh = gl.createShader(type);
+          gl.shaderSource(sh, src);
+          gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+          return sh;
+        };
+        var link = function (vs, fs) {
+          var p = gl.createProgram();
+          gl.attachShader(p, compile(gl.VERTEX_SHADER, vs));
+          gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+          gl.linkProgram(p);
+          if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+          return p;
+        };
+        var BG_VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+        var BG_FS = [
+          "precision mediump float;",
+          "#define OCT " + (isPhone ? 3 : 4),
+          "uniform vec2 r;uniform float t;uniform vec3 m;",
+          "float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
+          "float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);",
+          "return mix(mix(h(i),h(i+vec2(1.,0.)),u.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),u.x),u.y);}",
+          "float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<OCT;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}",
+          "void main(){",
+          " vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*1.5;",
+          " float d=length(gl_FragCoord.xy-m.xy)/r.y;",
+          " float rip=m.z*exp(-d*6.)*sin(d*34.-t*2.4);",
+          " vec2 q=vec2(fbm(p+vec2(0.,t*.028)),fbm(p+vec2(5.2,1.3)-t*.022));",
+          " float f=fbm(p+2.1*q+rip*.3);",
+          " float silk=smoothstep(.32,.95,f);",
+          " float sheen=pow(abs(sin((f+q.x*.6)*18.85)),22.)*smoothstep(.3,.8,f);",
+          " vec3 col=mix(vec3(.047,.039,.029),vec3(.105,.082,.058),silk);",
+          " col+=vec3(.81,.68,.47)*(sheen*.075+silk*.04+rip*.02);",
+          " float vig=smoothstep(1.3,.15,length((uv-vec2(.72,.62))*vec2(1.,1.2)));",
+          " col*=.5+.5*vig;",
+          " gl_FragColor=vec4(col,1.);",
+          "}"
+        ].join("\n");
+        var PT_VS = [
+          "attribute vec4 a;uniform vec2 r;uniform float s;varying float va;varying float vt;",
+          "void main(){vec2 c=a.xy/r*2.-1.;gl_Position=vec4(c.x,-c.y,0.,1.);",
+          "gl_PointSize=s*mix(1.,2.3,fract(a.w*7.31));va=a.z;vt=a.w;}"
+        ].join("\n");
+        var PT_FS = [
+          "precision mediump float;varying float va;varying float vt;",
+          "void main(){float d=length(gl_PointCoord-.5);float k=smoothstep(.5,.05,d)*va;",
+          "vec3 c=mix(vec3(.96,.93,.87),vec3(.88,.73,.5),step(.6,vt));gl_FragColor=vec4(c*k,k);}"
+        ].join("\n");
+        var bgU = {}, ptU = {};
+        if (fieldCv && hero) {
+          try {
+            gl =
+              fieldCv.getContext("webgl", { antialias: false, alpha: false, premultipliedAlpha: true, powerPreference: "high-performance" }) ||
+              fieldCv.getContext("experimental-webgl");
+            if (gl) {
+              bgProg = link(BG_VS, BG_FS);
+              ptProg = link(PT_VS, PT_FS);
+              bgU = { r: gl.getUniformLocation(bgProg, "r"), t: gl.getUniformLocation(bgProg, "t"), m: gl.getUniformLocation(bgProg, "m") };
+              ptU = { r: gl.getUniformLocation(ptProg, "r"), s: gl.getUniformLocation(ptProg, "s") };
+              quadBuf = gl.createBuffer();
+              gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+              gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+              ptBuf = gl.createBuffer();
+              glOk = true;
+            }
+          } catch (err) {
+            glOk = false;
+          }
+        }
+        if (!glOk && still) {
+          still.hidden = false;
+          still.loading = "eager";
+        }
+
+        /* Particles: [x, y, vx, vy, life, maxLife, baseAlpha, tint] */
+        var seedParticle = function (i, anywhere) {
+          var o = i * 8;
+          P[o] = Math.random() * W;
+          P[o + 1] = Math.random() * H;
+          P[o + 2] = 0;
+          P[o + 3] = 0;
+          P[o + 4] = anywhere ? Math.random() * 400 : 0;
+          P[o + 5] = 380 + Math.random() * 520;
+          P[o + 6] = 0.16 + Math.random() * 0.42;
+          P[o + 7] = Math.random();
+        };
+        var buildParticles = function () {
+          var target = isPhone ? 2200 : Math.min(7000, Math.round((W * H) / 150));
+          N = Math.max(800, target);
+          P = new Float32Array(N * 8);
+          ptData = new Float32Array(N * 4);
+          for (var i = 0; i < N; i++) seedParticle(i, true);
+        };
+        var S = 0.0017;
+        var stepParticles = function (dt) {
+          var t = T, R = isPhone ? 110 : 150, R2 = R * R;
+          var mx = mouse.x, my = mouse.y, mvx = mouse.vx, mvy = mouse.vy, mOn = mouse.on;
+          for (var i = 0; i < N; i++) {
+            var o = i * 8, x = P[o], y = P[o + 1];
+            var ang =
+              Math.sin(x * S + t * 0.05) +
+              Math.sin(y * S * 1.3 - t * 0.04 + Math.sin(x * S * 0.7)) +
+              Math.sin((x + y) * S * 0.6 + t * 0.03);
+            ang *= 1.15;
+            var fx = Math.cos(ang) * 0.42 + 0.14, fy = Math.sin(ang) * 0.42 - 0.04;
+            var vx = P[o + 2], vy = P[o + 3];
+            if (mOn) {
+              var dx = x - mx, dy = y - my, d2 = dx * dx + dy * dy;
+              if (d2 < R2) {
+                var d = Math.sqrt(d2) + 0.001, f = 1 - d / R;
+                f *= f;
+                vx += (mvx * 0.16 + (dx / d) * 0.55) * f;
+                vy += (mvy * 0.16 + (dy / d) * 0.55) * f;
+              }
+            }
+            /* elastic return to the calm flow */
+            var k = 1 - Math.pow(0.965, dt);
+            vx += (fx - vx) * k;
+            vy += (fy - vy) * k;
+            x += vx * dt;
+            y += vy * dt;
+            var life = P[o + 4] + dt;
+            if (life > P[o + 5] || x < -20 || x > W + 20 || y < -20 || y > H + 20) {
+              seedParticle(i, false);
+              x = P[o];
+              y = P[o + 1];
+              vx = vy = 0;
+              life = 0;
+            }
+            P[o] = x;
+            P[o + 1] = y;
+            P[o + 2] = vx;
+            P[o + 3] = vy;
+            P[o + 4] = life;
+            var ml = P[o + 5];
+            var fade = Math.min(1, life / 70, (ml - life) / 70);
+            var sp = Math.min(1, Math.abs(vx) + Math.abs(vy) - 0.4);
+            var j = i * 4;
+            ptData[j] = x;
+            ptData[j + 1] = y;
+            ptData[j + 2] = fade * (P[o + 6] + (sp > 0 ? sp * 0.35 : 0));
+            ptData[j + 3] = P[o + 7];
+          }
+        };
+        var drawGL = function () {
+          gl.viewport(0, 0, fieldCv.width, fieldCv.height);
+          gl.disable(gl.BLEND);
+          gl.useProgram(bgProg);
+          gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+          var lp = gl.getAttribLocation(bgProg, "p");
+          gl.enableVertexAttribArray(lp);
+          gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+          gl.uniform2f(bgU.r, fieldCv.width, fieldCv.height);
+          gl.uniform1f(bgU.t, T / 60);
+          gl.uniform3f(bgU.m, mouse.px * DPR, (H - mouse.py) * DPR, mouse.stir);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+          gl.disableVertexAttribArray(lp);
+
+          gl.enable(gl.BLEND);
+          gl.blendFunc(gl.ONE, gl.ONE);
+          gl.useProgram(ptProg);
+          gl.bindBuffer(gl.ARRAY_BUFFER, ptBuf);
+          gl.bufferData(gl.ARRAY_BUFFER, ptData, gl.DYNAMIC_DRAW);
+          var la = gl.getAttribLocation(ptProg, "a");
+          gl.enableVertexAttribArray(la);
+          gl.vertexAttribPointer(la, 4, gl.FLOAT, false, 0, 0);
+          gl.uniform2f(ptU.r, W, H);
+          gl.uniform1f(ptU.s, DPR);
+          gl.drawArrays(gl.POINTS, 0, N);
+          gl.disableVertexAttribArray(la);
+        };
+
+        /* --- System graph (2D canvas) -------------------------------------- */
+        var gctx = graphCv && graphCv.getContext ? graphCv.getContext("2d") : null;
+        var NODES = [
+          ["Next.js", 0.52, 0.24], ["TypeScript", 0.38, 0.13], ["Node.js", 0.66, 0.36], ["PostgreSQL", 0.79, 0.55],
+          ["Supabase", 0.93, 0.67], ["Webhooks", 0.89, 0.4], ["Queue", 0.8, 0.22], ["WhatsApp", 0.94, 0.11],
+          ["LLM", 0.7, 0.08], ["Playwright", 0.25, 0.27], ["Docker", 0.43, 0.38], ["CI", 0.13, 0.15]
+        ];
+        var EDGES = [
+          [1, 0], [0, 2], [2, 3], [3, 4], [4, 0], [7, 5], [5, 6], [6, 2], [2, 8], [6, 7],
+          [9, 0], [11, 9], [11, 10], [10, 2], [5, 3]
+        ];
+        var nodes = NODES.map(function (n, i) {
+          return { name: n[0], ux: n[1], uy: n[2], x: 0, y: 0, ph: i * 1.7, hit: 0 };
+        });
+        var pulses = [], marks = [], nextOk = 30, nextFail = 260;
+        var placeNodes = function () {
+          var narrow = W < 700;
+          nodes.forEach(function (n) {
+            var ux = narrow ? 0.07 + n.ux * 0.84 : n.ux;
+            var uy = narrow ? 0.07 + n.uy * 0.62 : n.uy * 0.92 + 0.04;
+            n.bx = ux * W;
+            n.by = uy * H;
+          });
+        };
+        var nodePos = function (n) {
+          var ox = mouse.on ? (mouse.x / W - 0.5) * -10 : 0, oy = mouse.on ? (mouse.y / H - 0.5) * -8 : 0;
+          n.x = n.bx + Math.sin(T * 0.006 + n.ph) * 6 + ox * (0.6 + (n.ph % 1));
+          n.y = n.by + Math.cos(T * 0.005 + n.ph * 1.3) * 5 + oy * (0.6 + (n.ph % 1));
+        };
+        var spawn = function (kind, e) {
+          pulses.push({ e: e == null ? Math.floor(Math.random() * EDGES.length) : e, t: 0, kind: kind, dur: kind === "ok" ? 110 + Math.random() * 70 : 150 });
+        };
+        var mark = function (x, y, text, kind) {
+          marks.push({ x: x, y: y, text: text, kind: kind, age: 0 });
+        };
+        var lang = function () {
+          return document.documentElement.lang === "tr" ? "tr" : "en";
+        };
+        var stepGraph = function (dt) {
+          nextOk -= dt;
+          nextFail -= dt;
+          if (nextOk <= 0 && pulses.length < 7) {
+            spawn("ok");
+            nextOk = 28 + Math.random() * 40;
+          }
+          if (nextFail <= 0) {
+            spawn("fail");
+            nextFail = 420 + Math.random() * 240;
+          }
+          for (var i = pulses.length - 1; i >= 0; i--) {
+            var p = pulses[i], a = nodes[EDGES[p.e][0]], b = nodes[EDGES[p.e][1]];
+            if (p.wait != null) {
+              p.wait -= dt;
+              if (p.wait <= 0) {
+                pulses.splice(i, 1);
+                spawn("retry", p.e);
+                mark(a.x, a.y, lang() === "tr" ? "tekrar dene · 1" : "retry · 1", "retry");
+              }
+              continue;
+            }
+            p.t += dt / p.dur;
+            if (p.kind === "fail" && p.t >= 0.56) {
+              mark(a.x + (b.x - a.x) * 0.56, a.y + (b.y - a.y) * 0.56, lang() === "tr" ? "zaman aşımı" : "timeout", "fail");
+              p.wait = 46;
+              p.t = 0.56;
+              continue;
+            }
+            if (p.t >= 1) {
+              b.hit = 1;
+              if (p.kind === "retry") mark(b.x, b.y, lang() === "tr" ? "teslim edildi · tam 1×" : "delivered · exactly once", "ok");
+              pulses.splice(i, 1);
+            }
+          }
+          for (var m = marks.length - 1; m >= 0; m--) {
+            marks[m].age += dt;
+            if (marks[m].age > 150) marks.splice(m, 1);
+          }
+          nodes.forEach(function (n) {
+            n.hit = Math.max(0, n.hit - dt * 0.02);
+          });
+        };
+        var GOLD = "207,174,121", IVORY = "241,237,229", CORAL = "222,128,104";
+        var drawGraph = function () {
+          if (!gctx) return;
+          gctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+          gctx.clearRect(0, 0, W, H);
+          nodes.forEach(nodePos);
+          gctx.lineWidth = 0.6;
+          EDGES.forEach(function (e) {
+            var a = nodes[e[0]], b = nodes[e[1]];
+            gctx.strokeStyle = "rgba(" + GOLD + ",0.16)";
+            gctx.beginPath();
+            gctx.moveTo(a.x, a.y);
+            gctx.lineTo(b.x, b.y);
+            gctx.stroke();
+          });
+          pulses.forEach(function (p) {
+            var a = nodes[EDGES[p.e][0]], b = nodes[EDGES[p.e][1]];
+            var t = p.t, x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
+            var col = p.kind === "retry" ? GOLD : IVORY;
+            if (p.wait != null) {
+              var w = Math.max(0, p.wait / 46);
+              gctx.fillStyle = "rgba(" + CORAL + "," + (0.9 * w).toFixed(3) + ")";
+              gctx.beginPath();
+              gctx.arc(x, y, 2.2, 0, 6.2832);
+              gctx.fill();
+              gctx.strokeStyle = "rgba(" + CORAL + "," + (0.5 * w).toFixed(3) + ")";
+              gctx.beginPath();
+              gctx.arc(x, y, 4 + (1 - w) * 14, 0, 6.2832);
+              gctx.stroke();
+              return;
+            }
+            var tx = a.x + (b.x - a.x) * Math.max(0, t - 0.14), ty = a.y + (b.y - a.y) * Math.max(0, t - 0.14);
+            var gr = gctx.createLinearGradient(tx, ty, x, y);
+            gr.addColorStop(0, "rgba(" + col + ",0)");
+            gr.addColorStop(1, "rgba(" + col + "," + (p.kind === "retry" ? 0.95 : 0.6) + ")");
+            gctx.strokeStyle = gr;
+            gctx.lineWidth = p.kind === "retry" ? 1.4 : 1;
+            gctx.beginPath();
+            gctx.moveTo(tx, ty);
+            gctx.lineTo(x, y);
+            gctx.stroke();
+            gctx.fillStyle = "rgba(" + col + ",0.95)";
+            gctx.beginPath();
+            gctx.arc(x, y, p.kind === "retry" ? 2 : 1.4, 0, 6.2832);
+            gctx.fill();
+          });
+          gctx.lineWidth = 0.6;
+          gctx.font = '400 12px "Geist Mono", ui-monospace, monospace';
+          gctx.textBaseline = "middle";
+          nodes.forEach(function (n) {
+            var glow = gctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 16 + n.hit * 10);
+            glow.addColorStop(0, "rgba(" + GOLD + "," + (0.28 + n.hit * 0.3).toFixed(3) + ")");
+            glow.addColorStop(1, "rgba(" + GOLD + ",0)");
+            gctx.fillStyle = glow;
+            gctx.beginPath();
+            gctx.arc(n.x, n.y, 16 + n.hit * 10, 0, 6.2832);
+            gctx.fill();
+            gctx.fillStyle = "rgba(" + IVORY + ",0.9)";
+            gctx.beginPath();
+            gctx.arc(n.x, n.y, 2, 0, 6.2832);
+            gctx.fill();
+            gctx.strokeStyle = "rgba(" + GOLD + ",0.42)";
+            gctx.beginPath();
+            gctx.arc(n.x, n.y, 5.5, 0, 6.2832);
+            gctx.stroke();
+            gctx.fillStyle = "rgba(" + IVORY + "," + (0.5 + n.hit * 0.3).toFixed(3) + ")";
+            gctx.fillText(n.name, n.x + 11, n.y + 0.5);
+          });
+          marks.forEach(function (m) {
+            var a = Math.min(1, m.age / 12, (150 - m.age) / 40);
+            var col = m.kind === "fail" ? CORAL : m.kind === "ok" ? GOLD : IVORY;
+            if (m.kind === "ok") {
+              gctx.strokeStyle = "rgba(" + GOLD + "," + (0.6 * a).toFixed(3) + ")";
+              gctx.beginPath();
+              gctx.arc(m.x, m.y, 9 + Math.min(1, m.age / 40) * 6, 0, 6.2832);
+              gctx.stroke();
+            }
+            gctx.fillStyle = "rgba(" + col + "," + (0.85 * a).toFixed(3) + ")";
+            gctx.fillText(m.text, m.x + 11, m.y + 17);
+          });
+        };
+
+        /* --- Sizing, loop, pausing ----------------------------------------- */
+        var sizeAll = function () {
+          if (!hero) return;
+          var r = hero.getBoundingClientRect();
+          DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+          W = Math.max(1, Math.round(r.width));
+          H = Math.max(1, Math.round(r.height));
+          [fieldCv, graphCv].forEach(function (c) {
+            if (!c) return;
+            c.width = Math.round(W * DPR);
+            c.height = Math.round(H * DPR);
+          });
+          if (glOk) buildParticles();
+          placeNodes();
+        };
+        var frame = function (now) {
+          rafId = requestAnimationFrame(frame);
+          var dt = lastNow ? Math.min(3, (now - lastNow) / 16.667) : 1;
+          lastNow = now;
+          T += dt;
+          /* cursor: smoothed velocity, a stir that decays back to calm */
+          if (mouse.on) {
+            mouse.vx += ((mouse.x - mouse.lx) - mouse.vx) * 0.35;
+            mouse.vy += ((mouse.y - mouse.ly) - mouse.vy) * 0.35;
+            mouse.lx = mouse.x;
+            mouse.ly = mouse.y;
+            var sp = Math.min(1, Math.sqrt(mouse.vx * mouse.vx + mouse.vy * mouse.vy) / 18);
+            mouse.stir += (sp - mouse.stir) * 0.08;
+          } else {
+            mouse.vx *= 0.9;
+            mouse.vy *= 0.9;
+            mouse.stir *= 0.96;
+          }
+          mouse.px += (mouse.x - mouse.px) * 0.12;
+          mouse.py += (mouse.y - mouse.py) * 0.12;
+          if (glOk) {
+            stepParticles(dt);
+            drawGL();
+          }
+          stepGraph(dt);
+          drawGraph();
+        };
+        var loop = function () {
+          var on = heroVisible && !document.hidden && !reduce;
+          if (on && !rafId) {
+            lastNow = 0;
+            rafId = requestAnimationFrame(frame);
+          } else if (!on && rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        };
+        var staticFrame = function () {
+          /* Reduced motion: let the field settle off-screen, then paint once */
+          T = 240;
+          if (glOk) {
+            for (var s = 0; s < 90; s++) stepParticles(1);
+            drawGL();
+          }
+          pulses = [{ e: 1, t: 0.6, kind: "ok", dur: 1 }, { e: 7, t: 0.35, kind: "ok", dur: 1 }, { e: 11, t: 0.8, kind: "retry", dur: 1 }];
+          marks = [];
+          drawGraph();
+        };
+        if (hero && (glOk || gctx)) {
+          sizeAll();
+          if (reduce) {
+            staticFrame();
+          } else {
+            hero.addEventListener("pointermove", function (e) {
+              if (e.pointerType && e.pointerType !== "mouse") return;
+              var r = hero.getBoundingClientRect();
+              mouse.x = e.clientX - r.left;
+              mouse.y = e.clientY - r.top;
+              if (!mouse.on) {
+                mouse.lx = mouse.x;
+                mouse.ly = mouse.y;
+                if (mouse.px < -999) {
+                  mouse.px = mouse.x;
+                  mouse.py = mouse.y;
+                }
+              }
+              mouse.on = true;
+            }, { passive: true });
+            hero.addEventListener("pointerleave", function () {
+              mouse.on = false;
+            });
+            document.addEventListener("visibilitychange", loop);
+            if ("IntersectionObserver" in window) {
+              new IntersectionObserver(function (es) {
+                heroVisible = es[0].isIntersecting;
+                loop();
+              }).observe(hero);
+            }
+            loop();
+          }
+          var rz;
+          window.addEventListener("resize", function () {
+            clearTimeout(rz);
+            rz = setTimeout(function () {
+              var nw = Math.round(hero.getBoundingClientRect().width);
+              var nh = Math.round(hero.getBoundingClientRect().height);
+              if (nw === W && Math.abs(nh - H) < 80) return; /* ignore phone URL-bar jitter */
+              sizeAll();
+              if (reduce) staticFrame();
+            }, 180);
+          }, { passive: true });
+          if (fieldCv) {
+            fieldCv.addEventListener("webglcontextlost", function (e) {
+              e.preventDefault();
+              glOk = false;
+              if (still) still.hidden = false;
+            });
+          }
+          requestAnimationFrame(function () {
+            if (glOk) fieldCv.classList.add("is-on");
+            if (gctx) graphCv.classList.add("is-on");
+          });
+        }
+
+        /* Section headings: scroll-linked mask wipe */
+        var masks = [].slice.call(document.querySelectorAll(".x-mask"));
+        if (masks.length && !reduce) {
+          var mTick = false;
+          var maskUpdate = function () {
+            mTick = false;
+            var vh = window.innerHeight || 1;
+            masks.forEach(function (h) {
+              var r = h.getBoundingClientRect();
+              var p = (vh - r.top) / (vh * 0.32);
+              p = Math.max(0, Math.min(1, p));
+              h.style.setProperty("--p", p.toFixed(3));
+            });
+          };
+          maskUpdate();
+          window.addEventListener("scroll", function () {
+            if (!mTick) {
+              mTick = true;
+              requestAnimationFrame(maskUpdate);
+            }
+          }, { passive: true });
+          window.addEventListener("resize", maskUpdate, { passive: true });
+        }
+
+        /* Selected work: a live card that trails the cursor (desktop only) */
+        var peek = document.getElementById("peek");
+        var fine = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 900px)");
+        if (peek) {
+          var pkIdx = peek.querySelector(".x-peek__idx"),
+            pkLive = peek.querySelector(".x-peek__live"),
+            pkName = peek.querySelector(".x-peek__name"),
+            pkStack = peek.querySelector(".x-peek__stack"),
+            pkUrl = peek.querySelector(".x-peek__url");
+          var tx = 0, ty = 0, cx = 0, cy = 0, pkRaf = 0, pkOn = false;
+          var place = function () {
+            var w = peek.offsetWidth, h = peek.offsetHeight;
+            var x = tx + 28, y = ty + 24;
+            if (x + w > window.innerWidth - 16) x = tx - w - 28;
+            if (y + h > window.innerHeight - 16) y = window.innerHeight - h - 16;
+            return [x, y];
+          };
+          var pkFrame = function () {
+            var t = place();
+            if (reduce) {
+              cx = t[0];
+              cy = t[1];
+            } else {
+              cx += (t[0] - cx) * 0.16;
+              cy += (t[1] - cy) * 0.16;
+            }
+            var rot = reduce ? 0 : Math.max(-4, Math.min(4, (t[0] - cx) * 0.03));
+            peek.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0) rotate(" + rot.toFixed(2) + "deg)";
+            pkRaf = pkOn || Math.abs(t[0] - cx) > 0.5 ? requestAnimationFrame(pkFrame) : 0;
+          };
+          [].forEach.call(document.querySelectorAll(".x-work"), function (row, i) {
+            row.addEventListener("pointerenter", function (e) {
+              if (!fine.matches || e.pointerType !== "mouse") return;
+              var a = row.querySelector("h3 a");
+              var h3 = row.querySelector("h3");
+              var nameEl = h3.querySelector('[lang="' + lang() + '"]') || h3;
+              var host = row.querySelector(".x-work__host");
+              pkIdx.textContent = "0" + (i + 1) + " / 05";
+              pkLive.textContent = a ? (lang() === "tr" ? "canlı" : "live") : lang() === "tr" ? "özel proje" : "private build";
+              pkName.textContent = nameEl.textContent.replace("↗", "").trim();
+              pkStack.innerHTML = "";
+              [].forEach.call(row.querySelectorAll(".x-work__stack li"), function (li) {
+                var item = document.createElement("li");
+                item.textContent = li.textContent;
+                pkStack.appendChild(item);
+              });
+              pkUrl.textContent = host ? host.textContent : "ERP · Python";
+              tx = e.clientX;
+              ty = e.clientY;
+              if (!pkOn) {
+                var t = place();
+                cx = t[0];
+                cy = t[1] + 10;
+              }
+              pkOn = true;
+              peek.classList.add("is-on");
+              if (!pkRaf) pkRaf = requestAnimationFrame(pkFrame);
+            });
+            row.addEventListener("pointermove", function (e) {
+              tx = e.clientX;
+              ty = e.clientY;
+            }, { passive: true });
+            row.addEventListener("pointerleave", function () {
+              pkOn = false;
+              peek.classList.remove("is-on");
+            });
+          });
+          window.addEventListener("scroll", function () {
+            if (pkOn) {
+              pkOn = false;
+              peek.classList.remove("is-on");
+            }
+          }, { passive: true });
+        }
+
+        /* About plate: gentle parallax while in view */
+        var plate = document.getElementById("plate");
+        if (plate && !reduce) {
+          var pimg = plate.querySelector("img");
+          var pTick = false, pIn = false;
+          var para = function () {
+            pTick = false;
+            var r = plate.getBoundingClientRect();
+            var vh = window.innerHeight || 1;
+            var prog = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+            prog = Math.max(-1, Math.min(1, prog));
+            pimg.style.setProperty("--py", (prog * r.height * 0.07).toFixed(1) + "px");
+          };
+          if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (es) {
+              pIn = es[0].isIntersecting;
+              if (pIn) para();
+            }).observe(plate);
+          } else pIn = true;
+          window.addEventListener("scroll", function () {
+            if (pIn && !pTick) {
+              pTick = true;
+              requestAnimationFrame(para);
+            }
+          }, { passive: true });
+          para();
+        }
+      })();
+    </script>
+  </body>
+</html>
