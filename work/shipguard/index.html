@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>shipguard case study: building a pre-launch security scanner and measuring it honestly | Sarvin Behyad</title>
+    <meta name="description" content="How Sarvin Behyad built shipguard, an open-source security scanner for Supabase, Firebase and Next.js apps, and what happened when it was checked by hand against 33 public repositories: the first version was wrong 55 times out of 57." />
+    <link rel="canonical" href="https://sarvinbehyad.com/work/shipguard/" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Sarvin Behyad" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="shipguard case study: a security scanner, measured honestly" />
+    <meta property="og:description" content="An open-source pre-launch scanner for Supabase, Firebase and Next.js apps, and what hand-checking every finding taught me." />
+    <meta property="og:url" content="https://sarvinbehyad.com/work/shipguard/" />
+    <link rel="stylesheet" href="/site.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "shipguard case study: building a pre-launch security scanner and measuring it honestly",
+  "description": "How shipguard, an open-source security scanner for Supabase, Firebase and Next.js apps, was built and evaluated by hand against public repositories.",
+  "url": "https://sarvinbehyad.com/work/shipguard/",
+  "mainEntityOfPage": "https://sarvinbehyad.com/work/shipguard/",
+  "inLanguage": "en",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": { "@id": "https://sarvinbehyad.com/#person" },
+  "publisher": { "@id": "https://asamentis.com/#organization" },
+  "about": {
+    "@type": "SoftwareSourceCode",
+    "name": "shipguard",
+    "codeRepository": "https://github.com/sarvin-tech/shipguard",
+    "programmingLanguage": "TypeScript",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": { "@id": "https://sarvinbehyad.com/#person" }
+  }
+}
+    </script>
+  </head>
+  <body>
+    <header class="x-top" id="masthead">
+      <nav class="x-topnav" aria-label="Sections">
+        <a href="/">Home</a><a href="/#work">Work</a><a href="/kits/">Kits</a><a href="/#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="x-sec" aria-labelledby="sg-h">
+        <div class="x-sec__head">
+          <h1 id="sg-h">shipguard: a pre-launch security scanner, and what hand-checking every finding taught me</h1>
+          <p class="x-sec__kicker">An open-source tool by <a href="/">Sarvin Behyad</a>, founder of <a href="https://asamentis.com/">ASAMENTIS</a>. Source on <a href="https://github.com/sarvin-tech/shipguard" target="_blank" rel="noopener">GitHub</a>, MIT licence.</p>
+        </div>
+
+        <h2>The problem</h2>
+        <p>Small web apps usually start from a template: a Next.js starter with Supabase or Stripe already wired in. The template saves a week, but it also leaves a few security questions open that are easy to miss in the rush to launch: a secret key in a <code>NEXT_PUBLIC_</code> variable, a table without row level security, Firebase rules left in test mode, a payment webhook that never checks the signature, CORS that hands cookies to any site.</p>
+
+        <h2>What I built</h2>
+        <p>shipguard is a command-line scanner that checks for exactly those six families of mistakes and reports the file, the line, why it matters and the fix. It runs on your own machine, makes no network requests, has no runtime dependencies and never prints a secret in full. It also works as a CI gate through its exit code, and can output JSON and SARIF.</p>
+        <pre><code>npx github:sarvin-tech/shipguard .</code></pre>
+
+        <h2>The part that mattered: measuring it</h2>
+        <p>A scanner that cries wolf gets uninstalled. So instead of judging it on its own demo app, I pointed it at public starter and sample repositories and opened every single finding to label it as a true positive, a false positive, or an intended read (for example a public product catalogue that is meant to be readable by everyone).</p>
+        <ul>
+          <li><strong>Round 1, 15 starters:</strong> version 0.1.0 produced 73 findings. Only 2 were real. 55 were false positives. It was not usable.</li>
+          <li><strong>Fixes, then a held-out set:</strong> I fixed the rules, then scanned 5 more repositories exactly once with the rules frozen: 26 findings, 12 true positives, 0 false positives, and the rest intended public reads.</li>
+          <li><strong>Round 2, 13 larger repositories:</strong> including production monorepos of up to 11,000 files. Version 0.2.0 did badly here: 3 true positives and 65 false positives. Most of the noise came from one webhook rule. Version 0.2.1 cut it to 7 findings, 3 of them real. These 13 are the repositories the fixes were made against, so that result is not a held-out test, and I say so in the docs.</li>
+        </ul>
+        <p>Two things surprised me. First, a rule that looked precise on small starters fell apart on big codebases, because words like "webhook" appear in component names, hooks and email templates. Second, checking only for what the scanner reports misses what it should have reported, so I also searched each repository by hand for webhook handlers, env files, SQL migrations and Firebase rules. That review found 31 misses in version 0.1.0, mostly handlers that verify a signature only when a secret or header happens to be present.</p>
+
+        <h2>How it compares to other tools</h2>
+        <p>On the same 20 starters, gitleaks, TruffleHog and Semgrep (with five rule packs) found none of the 45 problems shipguard reported, because they have no rules for unsigned webhooks, open Firebase rules or missing row level security. They do cover things shipguard does not: secrets in many more formats, git history, CI hardening and Dockerfiles. The honest advice in the repository is to use a secret scanner alongside shipguard, not instead of it. The comparison also records a real gap: example env files that contain a real-looking secret, which the other tools flag and shipguard did not. It is on the roadmap.</p>
+
+        <h2>Speed</h2>
+        <p>A full scan of a 30,871-file monorepo takes about 1.1 seconds on a 2 vCPU container. Profiling showed most files contain nothing a rule cares about, and a cheap prefix pre-check before the heavier regular expressions cut the median scan time from 1,805 ms to 1,092 ms.</p>
+
+        <h2>Read the details</h2>
+        <ul>
+          <li><a href="https://github.com/sarvin-tech/shipguard" target="_blank" rel="noopener">shipguard repository and README</a></li>
+          <li><a href="https://github.com/sarvin-tech/shipguard/blob/main/docs/evaluation.md" target="_blank" rel="noopener">Evaluation method and every table</a></li>
+          <li><a href="https://github.com/sarvin-tech/shipguard/blob/main/docs/comparison.md" target="_blank" rel="noopener">Comparison with gitleaks, TruffleHog and Semgrep</a></li>
+          <li><a href="https://github.com/sarvin-tech/shipguard/blob/main/docs/performance.md" target="_blank" rel="noopener">Performance benchmark</a></li>
+        </ul>
+        <p>A paid add-on, <a href="/kits/#shipguard-pro">shipguard Pro</a>, adds a pull-request comment, changed-files-only scans and more checks.</p>
+
+        <h2>Need something similar built?</h2>
+        <p>I build and rescue business software, from full-stack web apps to AI automation, with the same habit of measuring before claiming. Write to <a href="mailto:sarvin@sarvinbehyad.com">sarvin@sarvinbehyad.com</a> or see <a href="https://asamentis.com/">ASAMENTIS</a>.</p>
+      </section>
+    </main>
+    <footer class="x-foot"><a href="/">© 2026 Sarvin Behyad</a></footer>
+  </body>
+</html>
