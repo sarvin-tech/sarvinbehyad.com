@@ -1,18 +1,60 @@
 <!doctype html>
+<!--
+  Designed & engineered by Sarvin Behyad — https://sarvinbehyad.com
+  © 2026 Sarvin Behyad. All rights reserved.
+-->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>shipguard case study: building a pre-launch security scanner and measuring it honestly | Sarvin Behyad</title>
-    <meta name="description" content="How Sarvin Behyad built shipguard, an open-source security scanner for Supabase, Firebase and Next.js apps, and what happened when it was checked by hand against 33 public repositories: the first version was wrong 55 times out of 57." />
+    <title data-tr="shipguard vaka çalışması: yayın öncesi güvenlik tarayıcısını geliştirmek ve dürüstçe ölçmek | Sarvin Behyad">shipguard case study: building a pre-launch security scanner and measuring it honestly | Sarvin Behyad</title>
+    <meta name="description" content="How Sarvin Behyad built shipguard, an open-source security scanner for Supabase, Firebase and Next.js apps, and what happened when it was checked by hand against 33 public repositories: the first version was wrong 55 times out of 57." data-tr="Sarvin Behyad’ın Supabase, Firebase ve Next.js uygulamaları için açık kaynaklı güvenlik tarayıcısı shipguard’ı nasıl geliştirdiği ve 33 herkese açık depoda elle kontrol edildiğinde ne olduğu: ilk sürüm 57 bulgunun 55’inde yanılıyordu." />
     <link rel="canonical" href="https://sarvinbehyad.com/work/shipguard/" />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Sarvin Behyad" />
+    <meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f8f5ef'/%3E%3Crect x='4.5' y='4.5' width='55' height='55' rx='10' fill='none' stroke='%23a1794a' stroke-width='1'/%3E%3Ctext x='32' y='42.5' text-anchor='middle' font-family='Didot,Bodoni 72,Georgia,Times New Roman,serif' font-size='28' letter-spacing='-1' fill='%231a1916'%3ESB%3C/text%3E%3C/svg%3E"
+    />
+    <script>
+      /* Designed & engineered by Sarvin Behyad — https://sarvinbehyad.com */
+      (function () {
+        var d = document.documentElement, l = "en", nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+        try {
+          var s = localStorage.getItem("sb-lang");
+          l = s === "en" || s === "tr" ? s : /^tr/i.test(nav) ? "tr" : "en";
+        } catch (e) {
+          l = /^tr/i.test(nav) ? "tr" : "en";
+        }
+        d.lang = l;
+        d.classList.add("x-js");
+      })();
+    </script>
     <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sarvin Behyad" />
     <meta property="og:title" content="shipguard case study: a security scanner, measured honestly" />
     <meta property="og:description" content="An open-source pre-launch scanner for Supabase, Firebase and Next.js apps, and what hand-checking every finding taught me." />
     <meta property="og:url" content="https://sarvinbehyad.com/work/shipguard/" />
+    <meta property="og:image" content="https://sarvinbehyad.com/sarvin-hero.jpg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="shipguard case study: a security scanner, measured honestly" />
+    <meta name="twitter:description" content="An open-source pre-launch scanner for Supabase, Firebase and Next.js apps, and what hand-checking every finding taught me." />
+    <meta name="twitter:image" content="https://sarvinbehyad.com/sarvin-hero.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap"
+    />
     <link rel="stylesheet" href="/site.css" />
+    <link rel="stylesheet" href="/x.css" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,53 +80,114 @@
     </script>
   </head>
   <body>
-    <header class="x-top" id="masthead">
-      <nav class="x-topnav" aria-label="Sections">
-        <a href="/">Home</a><a href="/#work">Work</a><a href="/kits/">Kits</a><a href="/#contact">Contact</a>
-      </nav>
-    </header>
-    <main id="main">
-      <section class="x-sec" aria-labelledby="sg-h">
-        <div class="x-sec__head">
-          <h1 id="sg-h">shipguard: a pre-launch security scanner, and what hand-checking every finding taught me</h1>
-          <p class="x-sec__kicker">An open-source tool by <a href="/">Sarvin Behyad</a>, founder of <a href="https://asamentis.com/">ASAMENTIS</a>. Source on <a href="https://github.com/sarvin-tech/shipguard" target="_blank" rel="noopener">GitHub</a>, MIT licence.</p>
+    <div class="page x-page x-sub" id="top">
+      <a class="x-skip" href="#main"><span lang="en">Skip to content</span><span lang="tr">İçeriğe geç</span></a>
+      <header class="x-top" id="masthead" data-stuck="1">
+        <div class="x-top__in">
+          <a class="x-mark" href="/" aria-label="Sarvin Behyad"
+            ><span class="x-mark__full">Sarvin Behyad</span><span class="x-mark__short" aria-hidden="true">SB</span></a
+          >
+          <div class="x-right">
+            <nav class="x-topnav" id="topnav" aria-label="Sections">
+              <a href="/#work" aria-current="page"><span lang="en">Work</span><span lang="tr">Çalışmalar</span></a>
+              <a href="/kits/"><span lang="en">Kits</span><span lang="tr">Kitler</span></a>
+              <a href="/#about"><span lang="en">About</span><span lang="tr">Hakkında</span></a>
+              <a href="/#contact"><span lang="en">Contact</span><span lang="tr">İletişim</span></a>
+            </nav>
+            <div class="x-lang" role="group" aria-label="Language / Dil">
+              <button type="button" data-set-lang="en" aria-pressed="true" aria-label="English">EN</button
+              ><span aria-hidden="true">/</span
+              ><button type="button" data-set-lang="tr" aria-pressed="false" aria-label="Türkçe">TR</button>
+            </div>
+          </div>
         </div>
+      </header>
 
-        <h2>The problem</h2>
-        <p>Small web apps usually start from a template: a Next.js starter with Supabase or Stripe already wired in. The template saves a week, but it also leaves a few security questions open that are easy to miss in the rush to launch: a secret key in a <code>NEXT_PUBLIC_</code> variable, a table without row level security, Firebase rules left in test mode, a payment webhook that never checks the signature, CORS that hands cookies to any site.</p>
+      <main class="main x-main" id="main">
+        <header class="x-pagehead">
+          <p class="x-num"><span lang="en">Case study</span><span lang="tr">Vaka çalışması</span></p>
+          <h1><span lang="en">shipguard: a pre-launch security scanner, and what <em>hand-checking every finding</em> taught me</span><span lang="tr">shipguard: yayın öncesi bir güvenlik tarayıcısı ve <em>her bulguyu elle kontrol etmenin</em> öğrettikleri</span></h1>
+          <p class="x-pagehead__lede"><span lang="en">An open-source tool by <a href="/">Sarvin Behyad</a>, founder of <a href="https://asamentis.com/">ASAMENTIS</a>. Source on <a href="https://github.com/sarvin-tech/shipguard" target="_blank" rel="noopener">GitHub</a>, MIT licence.</span><span lang="tr"><a href="/">Sarvin Behyad</a> tarafından geliştirilen açık kaynaklı bir araç; Sarvin, <a href="https://asamentis.com/">ASAMENTIS</a>’in kurucusu. Kaynak kodu <a href="https://github.com/sarvin-tech/shipguard" target="_blank" rel="noopener">GitHub</a>’da, MIT lisansıyla.</span></p>
+          <ul class="x-pagehead__meta">
+            <li lang="en-US">TypeScript</li><li lang="en-US">Node.js</li><li><span lang="en">MIT licence</span><span lang="tr">MIT lisansı</span></li><li><time datetime="2026-12-28"><span lang="en">28 Dec 2026</span><span lang="tr">28 Aralık 2026</span></time></li>
+          </ul>
+        </header>
 
-        <h2>What I built</h2>
-        <p>shipguard is a command-line scanner that checks for exactly those six families of mistakes and reports the file, the line, why it matters and the fix. It runs on your own machine, makes no network requests, has no runtime dependencies and never prints a secret in full. It also works as a CI gate through its exit code, and can output JSON and SARIF.</p>
-        <pre><code>npx github:sarvin-tech/shipguard .</code></pre>
+        <section class="x-sec" aria-label="Case study">
+          <nav class="x-sec__head x-sec__head--toc" aria-label="On this page">
+            <p class="x-num"><span lang="en">On this page</span><span lang="tr">Bu sayfada</span></p>
+            <ul class="x-toc">
+              <li><a href="#problem"><span lang="en">The problem</span><span lang="tr">Sorun</span></a></li>
+              <li><a href="#built"><span lang="en">What I built</span><span lang="tr">Ne geliştirdim</span></a></li>
+              <li><a href="#measuring"><span lang="en">The part that mattered: measuring it</span><span lang="tr">Asıl önemli kısım: ölçmek</span></a></li>
+              <li><a href="#compare"><span lang="en">How it compares to other tools</span><span lang="tr">Diğer araçlarla karşılaştırma</span></a></li>
+              <li><a href="#speed"><span lang="en">Speed</span><span lang="tr">Hız</span></a></li>
+              <li><a href="#details"><span lang="en">Read the details</span><span lang="tr">Ayrıntılar</span></a></li>
+            </ul>
+          </nav>
+          <article class="x-prose">
+            <h2 id="problem"><span lang="en">The problem</span><span lang="tr">Sorun</span></h2>
+            <p lang="en">Small web apps usually start from a template: a Next.js starter with Supabase or Stripe already wired in. The template saves a week, but it also leaves a few security questions open that are easy to miss in the rush to launch: a secret key in a <code>NEXT_PUBLIC_</code> variable, a table without row level security, Firebase rules left in test mode, a payment webhook that never checks the signature, CORS that hands cookies to any site.</p>
+            <p lang="tr">Küçük web uygulamaları genellikle bir şablonla başlar: Supabase ya da Stripe bağlantısı hazır gelen bir Next.js başlangıç projesi. Şablon bir haftalık iş kazandırır, ama yayına yetişme telaşında gözden kaçması kolay birkaç güvenlik sorusunu da açık bırakır: <code>NEXT_PUBLIC_</code> değişkenine konmuş gizli bir anahtar, row level security olmayan bir tablo, test modunda bırakılmış Firebase kuralları, imzayı hiç kontrol etmeyen bir ödeme webhook’u, çerezleri herhangi bir siteye açan CORS ayarı.</p>
 
-        <h2>The part that mattered: measuring it</h2>
-        <p>A scanner that cries wolf gets uninstalled. So instead of judging it on its own demo app, I pointed it at public starter and sample repositories and opened every single finding to label it as a true positive, a false positive, or an intended read (for example a public product catalogue that is meant to be readable by everyone).</p>
-        <ul>
-          <li><strong>Round 1, 15 starters:</strong> version 0.1.0 produced 73 findings. Only 2 were real. 55 were false positives. It was not usable.</li>
-          <li><strong>Fixes, then a held-out set:</strong> I fixed the rules, then scanned 5 more repositories exactly once with the rules frozen: 26 findings, 12 true positives, 0 false positives, and the rest intended public reads.</li>
-          <li><strong>Round 2, 13 larger repositories:</strong> including production monorepos of up to 11,000 files. Version 0.2.0 did badly here: 3 true positives and 65 false positives. Most of the noise came from one webhook rule. Version 0.2.1 cut it to 7 findings, 3 of them real. These 13 are the repositories the fixes were made against, so that result is not a held-out test, and I say so in the docs.</li>
-        </ul>
-        <p>Two things surprised me. First, a rule that looked precise on small starters fell apart on big codebases, because words like "webhook" appear in component names, hooks and email templates. Second, checking only for what the scanner reports misses what it should have reported, so I also searched each repository by hand for webhook handlers, env files, SQL migrations and Firebase rules. That review found 31 misses in version 0.1.0, mostly handlers that verify a signature only when a secret or header happens to be present.</p>
+            <h2 id="built"><span lang="en">What I built</span><span lang="tr">Ne geliştirdim</span></h2>
+            <p lang="en">shipguard is a command-line scanner that checks for exactly those six families of mistakes and reports the file, the line, why it matters and the fix. It runs on your own machine, makes no network requests, has no runtime dependencies and never prints a secret in full. It also works as a CI gate through its exit code, and can output JSON and SARIF.</p>
+            <p lang="tr">shipguard, tam olarak bu altı hata ailesini kontrol eden ve dosyayı, satırı, neden önemli olduğunu ve çözümünü raporlayan bir komut satırı tarayıcısıdır. Kendi makinenizde çalışır, ağ isteği yapmaz, çalışma zamanı bağımlılığı yoktur ve bir gizli anahtarı asla tam olarak yazdırmaz. Çıkış koduyla CI kapısı olarak da çalışır; JSON ve SARIF çıktısı verebilir.</p>
+            <pre><code>npx github:sarvin-tech/shipguard .</code></pre>
 
-        <h2>How it compares to other tools</h2>
-        <p>On the same 20 starters, gitleaks, TruffleHog and Semgrep (with five rule packs) found none of the 45 problems shipguard reported, because they have no rules for unsigned webhooks, open Firebase rules or missing row level security. They do cover things shipguard does not: secrets in many more formats, git history, CI hardening and Dockerfiles. The honest advice in the repository is to use a secret scanner alongside shipguard, not instead of it. The comparison also records a real gap: example env files that contain a real-looking secret, which the other tools flag and shipguard did not. It is on the roadmap.</p>
+            <h2 id="measuring"><span lang="en">The part that mattered: measuring it</span><span lang="tr">Asıl önemli kısım: ölçmek</span></h2>
+            <p lang="en">A scanner that cries wolf gets uninstalled. So instead of judging it on its own demo app, I pointed it at public starter and sample repositories and opened every single finding to label it as a true positive, a false positive, or an intended read (for example a public product catalogue that is meant to be readable by everyone).</p>
+            <p lang="tr">Sürekli yanlış alarm veren bir tarayıcı kaldırılıp atılır. Bu yüzden onu kendi demo uygulamasıyla değerlendirmek yerine herkese açık başlangıç ve örnek depolarında çalıştırdım ve her bulguyu tek tek açıp doğru pozitif, yanlış pozitif ya da amaçlanan okuma (örneğin herkesin okuyabilmesi için açık bırakılmış bir ürün kataloğu) olarak etiketledim.</p>
+            <ul>
+              <li><span lang="en"><strong>Round 1, 15 starters:</strong> version 0.1.0 produced 73 findings. Only 2 were real. 55 were false positives. It was not usable.</span><span lang="tr"><strong>1. tur, 15 başlangıç projesi:</strong> 0.1.0 sürümü 73 bulgu üretti. Yalnızca 2’si gerçekti. 55’i yanlış pozitifti. Kullanılabilir değildi.</span></li>
+              <li><span lang="en"><strong>Fixes, then a held-out set:</strong> I fixed the rules, then scanned 5 more repositories exactly once with the rules frozen: 26 findings, 12 true positives, 0 false positives, and the rest intended public reads.</span><span lang="tr"><strong>Düzeltmeler, ardından ayrı tutulan bir set:</strong> Kuralları düzelttim, sonra kurallar dondurulmuşken 5 depoyu daha yalnızca bir kez taradım: 26 bulgu, 12 doğru pozitif, 0 yanlış pozitif; geri kalanı amaçlanan herkese açık okumalar.</span></li>
+              <li><span lang="en"><strong>Round 2, 13 larger repositories:</strong> including production monorepos of up to 11,000 files. Version 0.2.0 did badly here: 3 true positives and 65 false positives. Most of the noise came from one webhook rule. Version 0.2.1 cut it to 7 findings, 3 of them real. These 13 are the repositories the fixes were made against, so that result is not a held-out test, and I say so in the docs.</span><span lang="tr"><strong>2. tur, 13 daha büyük depo:</strong> 11.000 dosyaya kadar üretim monorepo’ları dahil. 0.2.0 sürümü burada kötü sonuç verdi: 3 doğru pozitif ve 65 yanlış pozitif. Gürültünün çoğu tek bir webhook kuralından geliyordu. 0.2.1 sürümü bunu 3’ü gerçek olan 7 bulguya indirdi. Düzeltmeler bu 13 depoya bakılarak yapıldığı için bu sonuç ayrı tutulmuş bir test değildir; bunu dokümanlarda da açıkça yazıyorum.</span></li>
+            </ul>
+            <p lang="en">Two things surprised me. First, a rule that looked precise on small starters fell apart on big codebases, because words like &quot;webhook&quot; appear in component names, hooks and email templates. Second, checking only for what the scanner reports misses what it should have reported, so I also searched each repository by hand for webhook handlers, env files, SQL migrations and Firebase rules. That review found 31 misses in version 0.1.0, mostly handlers that verify a signature only when a secret or header happens to be present.</p>
+            <p lang="tr">İki şey beni şaşırttı. Birincisi, küçük başlangıç projelerinde isabetli görünen bir kural büyük kod tabanlarında dağıldı, çünkü &quot;webhook&quot; gibi kelimeler bileşen adlarında, hook’larda ve e-posta şablonlarında da geçiyor. İkincisi, yalnızca tarayıcının raporladıklarını kontrol etmek, raporlaması gerekenleri gözden kaçırır; bu yüzden her depoyu webhook handler’ları, env dosyaları, SQL migration’ları ve Firebase kuralları için elle de taradım. Bu inceleme 0.1.0 sürümünde 31 kaçırılmış sorun buldu; çoğu, imzayı yalnızca bir gizli anahtar ya da başlık bulunduğunda doğrulayan handler’lardı.</p>
 
-        <h2>Speed</h2>
-        <p>A full scan of a 30,871-file monorepo takes about 1.1 seconds on a 2 vCPU container. Profiling showed most files contain nothing a rule cares about, and a cheap prefix pre-check before the heavier regular expressions cut the median scan time from 1,805 ms to 1,092 ms.</p>
+            <h2 id="compare"><span lang="en">How it compares to other tools</span><span lang="tr">Diğer araçlarla karşılaştırma</span></h2>
+            <p lang="en">On the same 20 starters, gitleaks, TruffleHog and Semgrep (with five rule packs) found none of the 45 problems shipguard reported, because they have no rules for unsigned webhooks, open Firebase rules or missing row level security. They do cover things shipguard does not: secrets in many more formats, git history, CI hardening and Dockerfiles. The honest advice in the repository is to use a secret scanner alongside shipguard, not instead of it. The comparison also records a real gap: example env files that contain a real-looking secret, which the other tools flag and shipguard did not. It is on the roadmap.</p>
+            <p lang="tr">Aynı 20 başlangıç projesinde gitleaks, TruffleHog ve Semgrep (beş kural paketiyle), shipguard’ın raporladığı 45 sorunun hiçbirini bulamadı; çünkü imzasız webhook’lar, açık Firebase kuralları ya da eksik row level security için kuralları yok. Buna karşılık shipguard’ın kapsamadığı şeyleri kapsıyorlar: çok daha fazla formatta gizli anahtarlar, git geçmişi, CI sıkılaştırma ve Dockerfile’lar. Depodaki dürüst tavsiye, shipguard’ı bir gizli anahtar tarayıcısının yerine değil, onunla birlikte kullanmaktır. Karşılaştırma gerçek bir eksiği de kayda geçiriyor: gerçek görünen bir gizli anahtar içeren örnek env dosyaları. Diğer araçlar bunları işaretledi, shipguard işaretlemedi. Bu, yol haritasında.</p>
 
-        <h2>Read the details</h2>
-        <ul>
-          <li><a href="https://github.com/sarvin-tech/shipguard" target="_blank" rel="noopener">shipguard repository and README</a></li>
-          <li><a href="https://github.com/sarvin-tech/shipguard/blob/main/docs/evaluation.md" target="_blank" rel="noopener">Evaluation method and every table</a></li>
-          <li><a href="https://github.com/sarvin-tech/shipguard/blob/main/docs/comparison.md" target="_blank" rel="noopener">Comparison with gitleaks, TruffleHog and Semgrep</a></li>
-          <li><a href="https://github.com/sarvin-tech/shipguard/blob/main/docs/performance.md" target="_blank" rel="noopener">Performance benchmark</a></li>
-        </ul>
-        <p>A paid add-on, <a href="/kits/#shipguard-pro">shipguard Pro</a>, adds a pull-request comment, changed-files-only scans and more checks.</p>
+            <h2 id="speed"><span lang="en">Speed</span><span lang="tr">Hız</span></h2>
+            <p lang="en">A full scan of a 30,871-file monorepo takes about 1.1 seconds on a 2 vCPU container. Profiling showed most files contain nothing a rule cares about, and a cheap prefix pre-check before the heavier regular expressions cut the median scan time from 1,805 ms to 1,092 ms.</p>
+            <p lang="tr">30.871 dosyalık bir monorepo’nun tam taraması, 2 vCPU’lu bir container’da yaklaşık 1,1 saniye sürüyor. Profil çıkarma, dosyaların çoğunun hiçbir kuralı ilgilendiren bir şey içermediğini gösterdi; ağır düzenli ifadelerden önce yapılan ucuz bir önek ön kontrolü, medyan tarama süresini 1.805 ms’den 1.092 ms’ye indirdi.</p>
 
-        <h2>Need something similar built?</h2>
-        <p>I build and rescue business software, from full-stack web apps to AI automation, with the same habit of measuring before claiming. Write to <a href="mailto:sarvin@sarvinbehyad.com">sarvin@sarvinbehyad.com</a> or see <a href="https://asamentis.com/">ASAMENTIS</a>.</p>
-      </section>
-    </main>
-    <footer class="x-foot"><a href="/">© 2026 Sarvin Behyad</a></footer>
+            <h2 id="details"><span lang="en">Read the details</span><span lang="tr">Ayrıntılar</span></h2>
+            <ul>
+              <li><a href="https://github.com/sarvin-tech/shipguard" target="_blank" rel="noopener"><span lang="en">shipguard repository and README</span><span lang="tr">shipguard deposu ve README</span></a></li>
+              <li><a href="https://github.com/sarvin-tech/shipguard/blob/main/docs/evaluation.md" target="_blank" rel="noopener"><span lang="en">Evaluation method and every table</span><span lang="tr">Değerlendirme yöntemi ve tüm tablolar (İngilizce)</span></a></li>
+              <li><a href="https://github.com/sarvin-tech/shipguard/blob/main/docs/comparison.md" target="_blank" rel="noopener"><span lang="en">Comparison with gitleaks, TruffleHog and Semgrep</span><span lang="tr">gitleaks, TruffleHog ve Semgrep ile karşılaştırma (İngilizce)</span></a></li>
+              <li><a href="https://github.com/sarvin-tech/shipguard/blob/main/docs/performance.md" target="_blank" rel="noopener"><span lang="en">Performance benchmark</span><span lang="tr">Performans ölçümü (İngilizce)</span></a></li>
+            </ul>
+            <p lang="en">A paid add-on, <a href="/kits/#shipguard-pro">shipguard Pro</a>, adds a pull-request comment, changed-files-only scans and more checks.</p>
+            <p lang="tr">Ücretli eklenti <a href="/kits/#shipguard-pro">shipguard Pro</a>; pull request yorumu, yalnızca değişen dosyaları tarama ve ek kontroller sunar.</p>
+
+            <div class="x-cta">
+              <h2 id="contact"><span lang="en">Need something similar built?</span><span lang="tr">Benzer bir yazılım mı yaptırmak istiyorsunuz?</span></h2>
+              <p lang="en">I build and rescue business software, from full-stack web apps to AI automation, with the same habit of measuring before claiming. Write to <a href="mailto:sarvin@sarvinbehyad.com">sarvin@sarvinbehyad.com</a> or see <a href="https://asamentis.com/">ASAMENTIS</a>.</p>
+            <p lang="tr">Full-stack web uygulamalarından yapay zekâ otomasyonuna kadar iş yazılımları geliştiriyor ve sorunlu projeleri kurtarıyorum; iddia etmeden önce ölçme alışkanlığıyla. <a href="mailto:sarvin@sarvinbehyad.com">sarvin@sarvinbehyad.com</a> adresine yazın ya da <a href="https://asamentis.com/">ASAMENTIS</a>’e göz atın.</p>
+              <div class="x-btns">
+                <a class="x-btn x-btn--ink" href="mailto:sarvin@sarvinbehyad.com"><span lang="en">Start a project</span><span lang="tr">Proje başlatın</span> <span aria-hidden="true">→</span></a>
+                <a class="x-btn x-btn--ink" href="https://github.com/sarvin-tech/shipguard" target="_blank" rel="noopener"><span lang="en">View on GitHub</span><span lang="tr"><span lang="en-US">GitHub</span>’da görün</span> <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="x-foot">
+        <div>
+          <p>© 2026 <span lang="en-US">Sarvin Behyad</span> · Ankara, <span lang="tr-TR">Türkiye</span></p>
+          <p><a href="https://www.linkedin.com/in/sarvin-the-automation-architect/" target="_blank" rel="noopener me" lang="en-US">LinkedIn ↗</a></p>
+          <p class="x-foot__credit">
+            <span lang="en">Designed &amp; built by Sarvin Behyad</span><span lang="tr">Tasarım ve geliştirme: Sarvin Behyad</span>
+          </p>
+        </div>
+        <a href="#top"><span lang="en">Back to top</span><span lang="tr">Başa dön</span> <span aria-hidden="true">↑</span></a>
+      </footer>
+    </div>
+    <script src="/x.js"></script>
   </body>
 </html>

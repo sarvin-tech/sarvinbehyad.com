@@ -191,6 +191,21 @@
           letter-spacing: 0.08em;
         }
       }
+      @media (max-width: 419px) {
+        .x-right,
+        .x-topnav {
+          gap: 9px;
+        }
+        .x-topnav a {
+          letter-spacing: 0.04em;
+        }
+      }
+      /* Phones: the section links appear only once the bar is stuck, so they take no room before that */
+      @media (max-width: 699px) {
+        .x-top:not([data-stuck="1"]) .x-topnav {
+          display: none;
+        }
+      }
       @media (min-width: 480px) {
         .x-mark__short {
           display: none;
@@ -385,6 +400,10 @@
       .x-plate {
         grid-column: 1 / -1;
         margin: clamp(12px, 2vw, 28px) 0 0;
+      }
+      /* The heading stays put in a section that ends in a full-width plate, so the plate never slides over it */
+      .x-sec:has(> .x-plate) > .x-sec__head {
+        position: static;
       }
       .x-plate__frame {
         position: relative;
@@ -878,6 +897,9 @@
         color: inherit;
         text-decoration: none;
       }
+      .x-foot a {
+        gap: 6px;
+      }
       .x-foot a:hover {
         color: var(--x-gold);
       }
@@ -1141,11 +1163,218 @@
         }
       }
 
-/* Subpages (kits, case studies) */
-.x-sec__head h1 {
-  margin-top: 12px;
-  font: 400 clamp(28px, 3.4vw, 42px) / 1.05 var(--x-serif);
-  letter-spacing: -0.015em;
+/* Subpages: kits, case studies */
+.x-sub .x-top {
+  border-bottom-color: var(--stroke-secondary);
 }
-.x-sec__body > .x-sec__kicker { margin-top: 0; margin-bottom: 18px; max-width: 62ch; }
-.x-sec__body > .x-works { margin-top: 28px; }
+.x-sub .x-topnav {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.x-topnav a[aria-current="page"] {
+  color: var(--text-primary);
+}
+.x-topnav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+.x-pagehead .x-num,
+.x-sec__head--toc .x-num {
+  text-transform: uppercase;
+}
+.x-pagehead {
+  padding: calc(64px + clamp(56px, 8vw, 112px)) 0 clamp(48px, 6vw, 88px);
+}
+.x-pagehead h1 {
+  max-width: 22ch;
+  margin-top: 16px;
+  font: 400 clamp(38px, 5.6vw, 72px) / 1.02 var(--x-serif);
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+.x-pagehead h1 em {
+  font-style: italic;
+  color: var(--x-gold);
+}
+.x-pagehead__lede {
+  max-width: 60ch;
+  margin-top: clamp(18px, 2.2vw, 26px);
+  font: var(--weight-regular) var(--size-prose) / 1.65 var(--sans);
+  color: var(--text-secondary);
+}
+.x-pagehead__lede a,
+.x-prose a:not(.x-btn),
+.x-note a:not(.x-btn) {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--x-gold);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.x-pagehead__lede a:hover,
+.x-prose a:not(.x-btn):hover,
+.x-note a:not(.x-btn):hover {
+  color: var(--x-gold);
+}
+.x-pagehead__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 22px;
+  padding: 0;
+  list-style: none;
+  font: 400 var(--size-caption) / 1.4 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Kits */
+.x-note {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 28px;
+  margin-bottom: clamp(28px, 3vw, 40px);
+  padding: clamp(20px, 2.4vw, 28px);
+  border: 1px solid var(--stroke-primary);
+  border-radius: 16px;
+  background: var(--x-gold-wash);
+}
+.x-note__label {
+  font: 400 var(--size-caption) / 1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--x-gold);
+}
+.x-note__text {
+  margin-top: 10px;
+  font: 400 clamp(19px, 1.8vw, 23px) / 1.3 var(--x-serif);
+  color: var(--text-primary);
+}
+.x-note__text s {
+  color: var(--text-secondary);
+}
+.x-buy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 22px;
+}
+.x-price {
+  font: 400 clamp(24px, 2.4vw, 30px) / 1 var(--x-serif);
+  color: var(--text-primary);
+}
+.x-btn--sm {
+  min-height: 40px;
+  padding: 0 20px;
+  font-size: var(--size-caption);
+}
+@media (max-width: 599px) {
+  .x-note {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .x-note .x-btn {
+    justify-self: start;
+  }
+}
+
+/* Case study */
+.x-toc {
+  margin-top: 22px;
+  padding: 0;
+  list-style: none;
+  border-top: var(--x-rule);
+}
+.x-toc a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  border-bottom: var(--x-rule);
+  font: 400 var(--size-small) / 1.3 var(--sans);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--dur-quick) ease;
+}
+.x-toc a:hover {
+  color: var(--x-gold);
+}
+@media (max-width: 839px) {
+  .x-sec__head--toc {
+    display: none;
+  }
+}
+.x-prose {
+  max-width: 66ch;
+  font: var(--weight-regular) var(--size-prose) / 1.7 var(--sans);
+  color: var(--text-secondary);
+}
+.x-prose > * + * {
+  margin-top: 18px;
+}
+.x-prose h2 {
+  margin-top: clamp(44px, 5vw, 64px);
+  font: 400 clamp(26px, 2.6vw, 34px) / 1.12 var(--x-serif);
+  letter-spacing: -0.012em;
+  color: var(--text-primary);
+  scroll-margin-top: 96px;
+}
+.x-prose h2:first-child {
+  margin-top: 0;
+}
+.x-prose h2 + *,
+.x-prose h2 + [lang="en"] + [lang="tr"] {
+  margin-top: 14px;
+}
+.x-prose strong {
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+.x-prose ul {
+  display: grid;
+  gap: 12px;
+  padding-left: 1.2em;
+}
+.x-prose li::marker {
+  color: var(--x-gold);
+}
+.x-prose code {
+  font: 400 0.9em / 1 "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--fill-tertiary);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.x-prose pre {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border: 1px solid var(--stroke-secondary);
+  border-radius: 12px;
+  background: var(--fill-tertiary);
+  overflow-x: auto;
+}
+.x-prose pre code {
+  padding: 0;
+  background: none;
+  font-size: var(--size-small);
+  line-height: 1.6;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+.x-prose .x-cta {
+  margin-top: clamp(44px, 5vw, 64px);
+  padding: clamp(22px, 2.6vw, 30px);
+  border: 1px solid var(--stroke-primary);
+  border-radius: 16px;
+  background: var(--x-gold-wash);
+}
+.x-cta h2 {
+  margin-top: 0;
+}
+.x-cta .x-btns {
+  margin-top: 20px;
+}

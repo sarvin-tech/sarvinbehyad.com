@@ -1,19 +1,60 @@
 <!doctype html>
+<!--
+  Designed & engineered by Sarvin Behyad — https://sarvinbehyad.com
+  © 2026 Sarvin Behyad. All rights reserved.
+-->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Source Code Kits: WhatsApp Bots, Security, E-invoicing | Sarvin Behyad</title>
-    <meta name="description" content="Tested, ready-to-ship source code kits by Sarvin Behyad: WhatsApp appointment booking bot, WhatsApp + Telegram team inbox, shipguard Pro security checks, Oman PINT OM e-invoicing for Node.js, a self-hosted agency CRM and an AI Google review reply tool." />
+    <title data-tr="Kaynak Kod Kitleri: WhatsApp Botları, Güvenlik, E-fatura | Sarvin Behyad">Source Code Kits: WhatsApp Bots, Security, E-invoicing | Sarvin Behyad</title>
+    <meta name="description" content="Tested, ready-to-ship source code kits by Sarvin Behyad: WhatsApp appointment booking bot, WhatsApp + Telegram team inbox, shipguard Pro security checks, Oman PINT OM e-invoicing for Node.js, a self-hosted agency CRM and an AI Google review reply tool." data-tr="Sarvin Behyad’dan test edilmiş, teslime hazır kaynak kod kitleri: WhatsApp randevu botu, WhatsApp + Telegram ekip gelen kutusu, shipguard Pro güvenlik kontrolleri, Node.js için Umman PINT OM e-faturası, kendi sunucunuzda çalışan ajans CRM’i ve yapay zekâ destekli Google yorum yanıt aracı." />
     <link rel="canonical" href="https://sarvinbehyad.com/kits/" />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Sarvin Behyad" />
+    <meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f8f5ef'/%3E%3Crect x='4.5' y='4.5' width='55' height='55' rx='10' fill='none' stroke='%23a1794a' stroke-width='1'/%3E%3Ctext x='32' y='42.5' text-anchor='middle' font-family='Didot,Bodoni 72,Georgia,Times New Roman,serif' font-size='28' letter-spacing='-1' fill='%231a1916'%3ESB%3C/text%3E%3C/svg%3E"
+    />
+    <script>
+      /* Designed & engineered by Sarvin Behyad — https://sarvinbehyad.com */
+      (function () {
+        var d = document.documentElement, l = "en", nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+        try {
+          var s = localStorage.getItem("sb-lang");
+          l = s === "en" || s === "tr" ? s : /^tr/i.test(nav) ? "tr" : "en";
+        } catch (e) {
+          l = /^tr/i.test(nav) ? "tr" : "en";
+        }
+        d.lang = l;
+        d.classList.add("x-js");
+      })();
+    </script>
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sarvin Behyad" />
     <meta property="og:title" content="Source code kits by Sarvin Behyad" />
     <meta property="og:description" content="Tested TypeScript and Node.js kits you can ship for clients this week." />
     <meta property="og:url" content="https://sarvinbehyad.com/kits/" />
+    <meta property="og:image" content="https://sarvinbehyad.com/sarvin-hero.jpg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Source code kits by Sarvin Behyad" />
+    <meta name="twitter:description" content="Tested TypeScript and Node.js kits you can ship for clients this week." />
+    <meta name="twitter:image" content="https://sarvinbehyad.com/sarvin-hero.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap"
+    />
     <link rel="stylesheet" href="/site.css" />
-<link rel="stylesheet" href="/x.css" />
+    <link rel="stylesheet" href="/x.css" />
     <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -152,86 +193,163 @@
     </script>
   </head>
   <body>
-    <div class="page x-page" id="top">
-      <header class="x-top" id="masthead">
+    <div class="page x-page x-sub" id="top">
+      <a class="x-skip" href="#main"><span lang="en">Skip to content</span><span lang="tr">İçeriğe geç</span></a>
+      <header class="x-top" id="masthead" data-stuck="1">
         <div class="x-top__in">
-          <a class="x-mark" href="/" aria-label="Sarvin Behyad"><span class="x-mark__full">Sarvin Behyad</span><span class="x-mark__short" aria-hidden="true">SB</span></a>
+          <a class="x-mark" href="/" aria-label="Sarvin Behyad"
+            ><span class="x-mark__full">Sarvin Behyad</span><span class="x-mark__short" aria-hidden="true">SB</span></a
+          >
           <div class="x-right">
-            <nav class="x-topnav" aria-label="Sections">
-              <a href="/#work">Work</a><a href="/kits/">Kits</a><a href="/#about">About</a><a href="/#contact">Contact</a>
+            <nav class="x-topnav" id="topnav" aria-label="Sections">
+              <a href="/#work"><span lang="en">Work</span><span lang="tr">Çalışmalar</span></a>
+              <a href="/kits/" aria-current="page"><span lang="en">Kits</span><span lang="tr">Kitler</span></a>
+              <a href="/#about"><span lang="en">About</span><span lang="tr">Hakkında</span></a>
+              <a href="/#contact"><span lang="en">Contact</span><span lang="tr">İletişim</span></a>
             </nav>
+            <div class="x-lang" role="group" aria-label="Language / Dil">
+              <button type="button" data-set-lang="en" aria-pressed="true" aria-label="English">EN</button
+              ><span aria-hidden="true">/</span
+              ><button type="button" data-set-lang="tr" aria-pressed="false" aria-label="Türkçe">TR</button>
+            </div>
           </div>
         </div>
       </header>
+
       <main class="main x-main" id="main">
-        <section class="x-sec" id="kits" aria-labelledby="kits-h">
+        <header class="x-pagehead">
+          <p class="x-num"><span lang="en">Kits</span><span lang="tr">Kitler</span></p>
+          <h1><span lang="en">Source code kits</span><span lang="tr">Kaynak kod kitleri</span></h1>
+          <p class="x-pagehead__lede"><span lang="en">Tested starter kits you can run in minutes and ship for your own clients. Each one comes with its tests, a README and a licence for unlimited client projects. Checkout and download through Gumroad.</span><span lang="tr">Birkaç dakikada çalıştırıp kendi müşterilerinize teslim edebileceğiniz, test edilmiş başlangıç kitleri. Her biri testleri, bir README ve sınırsız müşteri projesi için lisansla gelir. Ödeme ve indirme Gumroad üzerinden.</span></p>
+        </header>
+
+        <section class="x-sec" id="full-kits" aria-labelledby="full-h">
           <div class="x-sec__head">
-            <h1 id="kits-h">Source code kits</h1>
-            <p class="x-sec__kicker">Tested starter kits you can run in minutes and ship for your own clients. Each one comes with its tests, a README and a licence for unlimited client projects. Checkout and download through Gumroad.</p>
+            <p class="x-num" aria-hidden="true">01</p>
+            <h2 id="full-h"><span lang="en">Full kits</span><span lang="tr">Tam kitler</span></h2>
+            <p class="x-sec__kicker"><span lang="en">Source code, tests and README. Checkout and download through Gumroad.</span><span lang="tr">Kaynak kod, testler ve README. Ödeme ve indirme Gumroad üzerinden.</span></p>
           </div>
-          <div class="x-sec__body">
-          <p class="x-sec__kicker"><strong>Bundle:</strong> both WhatsApp kits (booking bot + Twofold team inbox) for $49 instead of $68. <a class="x-btn" href="https://sarvinbh.gumroad.com/l/whatsapp-business-kits-bundle" target="_blank" rel="noopener">Get the bundle</a></p>
-          <p class="x-sec__kicker"><strong>Free starters (MIT, on GitHub):</strong> <a href="https://github.com/sarvin-tech/whatsapp-booking-bot-lite" target="_blank" rel="noopener">whatsapp-booking-bot-lite</a>, a small signed-webhook booking bot, and <a href="https://github.com/sarvin-tech/whatsapp-telegram-inbox-lite" target="_blank" rel="noopener">whatsapp-telegram-inbox-lite</a>, WhatsApp + Telegram in one list with keyword auto-replies. Try them first, then pick up the full kits below.</p>
-          <div class="x-works">
+          <div>
+            <div class="x-note">
+              <div>
+                <p class="x-note__label"><span lang="en">Bundle</span><span lang="tr">Paket</span></p>
+                <p class="x-note__text"><span lang="en">Both WhatsApp kits (booking bot + Twofold team inbox) for $49 instead of <s>$68</s>.</span><span lang="tr">İki WhatsApp kiti (randevu botu + Twofold ekip gelen kutusu) <s>$68</s> yerine $49.</span></p>
+              </div>
+              <a class="x-btn x-btn--ink" href="https://sarvinbh.gumroad.com/l/whatsapp-business-kits-bundle" target="_blank" rel="noopener"><span lang="en">Get the bundle</span><span lang="tr">Paketi alın</span> <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="x-works">
             <article class="x-work" id="whatsapp-booking-starter-kit">
               <p class="x-work__idx" aria-hidden="true">i</p>
               <div>
                 <h3><a href="https://sarvinbh.gumroad.com/l/whatsapp-booking-starter-kit" target="_blank" rel="noopener">WhatsApp Appointment Booking Bot: Starter Kit<span class="x-arrow" aria-hidden="true">↗</span></a></h3>
-                <p class="x-work__desc">Let a salon&#x27;s, clinic&#x27;s or studio&#x27;s customers book, reschedule and cancel on WhatsApp. Official Cloud API, Postgres exclusion constraint so there&#x27;s no double booking, 24-hour reminders, admin page, EN/TR/DE, and a chat simulator so you can test without a Meta account. 52 tests.</p>
-                <ul class="x-work__stack" aria-label="Stack"><li>TypeScript</li><li>Express</li><li>Postgres</li><li>WhatsApp Cloud API</li></ul>
-                <p><a class="x-btn" href="https://sarvinbh.gumroad.com/l/whatsapp-booking-starter-kit" target="_blank" rel="noopener">Get it for $29</a></p>
+                <p class="x-work__desc"><span lang="en">Let a salon&#x27;s, clinic&#x27;s or studio&#x27;s customers book, reschedule and cancel on WhatsApp. Official Cloud API, Postgres exclusion constraint so there&#x27;s no double booking, 24-hour reminders, admin page, EN/TR/DE, and a chat simulator so you can test without a Meta account. 52 tests.</span><span lang="tr">Salon, klinik veya stüdyo müşterilerinizin WhatsApp üzerinden randevu almasını, randevusunu değiştirmesini ve iptal etmesini sağlar. Resmi Cloud API, çift rezervasyonu önleyen Postgres exclusion constraint, 24 saat önceden hatırlatma, yönetim sayfası, EN/TR/DE ve Meta hesabı olmadan test edebilmeniz için bir sohbet simülatörü. 52 test.</span></p>
+                <ul class="x-work__stack" lang="en-US" aria-label="Stack"><li>TypeScript</li><li>Express</li><li>Postgres</li><li>WhatsApp Cloud API</li></ul>
+                <div class="x-buy">
+                  <span class="x-price">$29</span>
+                  <a class="x-btn x-btn--ink x-btn--sm" href="https://sarvinbh.gumroad.com/l/whatsapp-booking-starter-kit" target="_blank" rel="noopener"><span lang="en">Get it on Gumroad</span><span lang="tr">Gumroad’da satın alın</span> <span aria-hidden="true">→</span></a>
+                </div>
               </div>
             </article>
             <article class="x-work" id="twofold">
               <p class="x-work__idx" aria-hidden="true">ii</p>
               <div>
                 <h3><a href="https://sarvinbh.gumroad.com/l/twofold" target="_blank" rel="noopener">Twofold: WhatsApp + Telegram Team Inbox Kit<span class="x-arrow" aria-hidden="true">↗</span></a></h3>
-                <p class="x-work__desc">One browser inbox for WhatsApp and Telegram with delivered/read status, keyword auto-replies, START/STOP opt-in and opt-in broadcasts that resume after a restart without double sends. Runs locally in two minutes with a built-in customer simulator. 53 tests.</p>
-                <ul class="x-work__stack" aria-label="Stack"><li>TypeScript</li><li>Express 5</li><li>SQLite</li><li>Telegram Bot API</li></ul>
-                <p><a class="x-btn" href="https://sarvinbh.gumroad.com/l/twofold" target="_blank" rel="noopener">Get it for $39</a></p>
+                <p class="x-work__desc"><span lang="en">One browser inbox for WhatsApp and Telegram with delivered/read status, keyword auto-replies, START/STOP opt-in and opt-in broadcasts that resume after a restart without double sends. Runs locally in two minutes with a built-in customer simulator. 53 tests.</span><span lang="tr">WhatsApp ve Telegram için tek bir tarayıcı gelen kutusu: iletildi/okundu durumu, anahtar kelimeyle otomatik yanıtlar, START/STOP ile izin yönetimi ve yeniden başlatmanın ardından çift gönderim yapmadan kaldığı yerden devam eden, yalnızca izin veren kişilere toplu mesajlar. Yerleşik müşteri simülatörüyle iki dakikada yerelde çalışır. 53 test.</span></p>
+                <ul class="x-work__stack" lang="en-US" aria-label="Stack"><li>TypeScript</li><li>Express 5</li><li>SQLite</li><li>Telegram Bot API</li></ul>
+                <div class="x-buy">
+                  <span class="x-price">$39</span>
+                  <a class="x-btn x-btn--ink x-btn--sm" href="https://sarvinbh.gumroad.com/l/twofold" target="_blank" rel="noopener"><span lang="en">Get it on Gumroad</span><span lang="tr">Gumroad’da satın alın</span> <span aria-hidden="true">→</span></a>
+                </div>
               </div>
             </article>
             <article class="x-work" id="shipguard-pro">
               <p class="x-work__idx" aria-hidden="true">iii</p>
               <div>
                 <h3><a href="https://sarvinbh.gumroad.com/l/shipguard-pro" target="_blank" rel="noopener">shipguard Pro: security review on every pull request<span class="x-arrow" aria-hidden="true">↗</span></a></h3>
-                <p class="x-work__desc">A GitHub Action and CLI that posts one up-to-date security summary on each pull request, scans only what changed, supports baselines, and adds 11 checks for Supabase, Firebase and Next.js apps (unauthenticated server actions, unsigned webhooks, open storage rules). Add-on to the free MIT shipguard scanner.</p>
-                <ul class="x-work__stack" aria-label="Stack"><li>JavaScript</li><li>GitHub Actions</li><li>Supabase</li><li>Firebase</li><li>Next.js</li></ul>
-                <p><a class="x-btn" href="https://sarvinbh.gumroad.com/l/shipguard-pro" target="_blank" rel="noopener">Get it for $39</a></p>
+                <p class="x-work__desc"><span lang="en">A GitHub Action and CLI that posts one up-to-date security summary on each pull request, scans only what changed, supports baselines, and adds 11 checks for Supabase, Firebase and Next.js apps (unauthenticated server actions, unsigned webhooks, open storage rules). Add-on to the free MIT shipguard scanner.</span><span lang="tr">Her pull request’e tek ve güncel bir güvenlik özeti yazan bir GitHub Action ve CLI. Yalnızca değişen dosyaları tarar, baseline desteği vardır ve Supabase, Firebase ve Next.js uygulamaları için 11 kontrol ekler (kimlik doğrulamasız server action’lar, imzasız webhook’lar, açık storage kuralları). Ücretsiz, MIT lisanslı shipguard tarayıcısının eklentisidir.</span></p>
+                <ul class="x-work__stack" lang="en-US" aria-label="Stack"><li>JavaScript</li><li>GitHub Actions</li><li>Supabase</li><li>Firebase</li><li>Next.js</li></ul>
+                <div class="x-buy">
+                  <span class="x-price">$39</span>
+                  <a class="x-btn x-btn--ink x-btn--sm" href="https://sarvinbh.gumroad.com/l/shipguard-pro" target="_blank" rel="noopener"><span lang="en">Get it on Gumroad</span><span lang="tr">Gumroad’da satın alın</span> <span aria-hidden="true">→</span></a>
+                </div>
               </div>
             </article>
             <article class="x-work" id="fawtara-forge">
               <p class="x-work__idx" aria-hidden="true">iv</p>
               <div>
                 <h3><a href="https://sarvinbh.gumroad.com/l/fawtara-forge" target="_blank" rel="noopener">Fawtara Forge: Oman e-invoice (PINT OM) kit<span class="x-arrow" aria-hidden="true">↗</span></a></h3>
-                <p class="x-work__desc">Build and validate Oman Fawtara e-invoices (Peppol PINT OM, UBL 2.1) from Node.js, checked with the official Schematron rules inside Node, no Java. Tax invoices, debit and credit notes, exact decimal maths, CLI, 10 worked examples and 98 tests. Fawtara becomes mandatory in 2027.</p>
-                <ul class="x-work__stack" aria-label="Stack"><li>TypeScript</li><li>Node.js</li><li>Peppol</li><li>UBL 2.1</li></ul>
-                <p><a class="x-btn" href="https://sarvinbh.gumroad.com/l/fawtara-forge" target="_blank" rel="noopener">Get it for $79</a></p>
+                <p class="x-work__desc"><span lang="en">Build and validate Oman Fawtara e-invoices (Peppol PINT OM, UBL 2.1) from Node.js, checked with the official Schematron rules inside Node, no Java. Tax invoices, debit and credit notes, exact decimal maths, CLI, 10 worked examples and 98 tests. Fawtara becomes mandatory in 2027.</span><span lang="tr">Umman Fawtara e-faturalarını (Peppol PINT OM, UBL 2.1) Node.js ile oluşturun ve doğrulayın; resmi Schematron kurallarıyla Node içinde, Java olmadan kontrol edilir. Vergi faturaları, borç ve alacak dekontları, kesin ondalık hesaplama, CLI, 10 hazır örnek ve 98 test. Fawtara 2027’de zorunlu hale geliyor.</span></p>
+                <ul class="x-work__stack" lang="en-US" aria-label="Stack"><li>TypeScript</li><li>Node.js</li><li>Peppol</li><li>UBL 2.1</li></ul>
+                <div class="x-buy">
+                  <span class="x-price">$79</span>
+                  <a class="x-btn x-btn--ink x-btn--sm" href="https://sarvinbh.gumroad.com/l/fawtara-forge" target="_blank" rel="noopener"><span lang="en">Get it on Gumroad</span><span lang="tr">Gumroad’da satın alın</span> <span aria-hidden="true">→</span></a>
+                </div>
               </div>
             </article>
             <article class="x-work" id="dealkiln">
               <p class="x-work__idx" aria-hidden="true">v</p>
               <div>
                 <h3><a href="https://sarvinbh.gumroad.com/l/dealkiln" target="_blank" rel="noopener">Dealkiln: Self-Hosted Agency Sales App<span class="x-arrow" aria-hidden="true">↗</span></a></h3>
-                <p class="x-work__desc">Pipeline, proposals, follow-up drafts, clients, invoices and team workspaces in one app you own. Node.js built-ins only, zero npm dependencies, SQLite in one file, Stripe subscriptions and Resend email ready, strict security headers. Unzip, npm start, live on localhost.</p>
-                <ul class="x-work__stack" aria-label="Stack"><li>Node.js</li><li>SQLite</li><li>Stripe</li><li>Zero dependencies</li></ul>
-                <p><a class="x-btn" href="https://sarvinbh.gumroad.com/l/dealkiln" target="_blank" rel="noopener">Get it for $39</a></p>
+                <p class="x-work__desc"><span lang="en">Pipeline, proposals, follow-up drafts, clients, invoices and team workspaces in one app you own. Node.js built-ins only, zero npm dependencies, SQLite in one file, Stripe subscriptions and Resend email ready, strict security headers. Unzip, npm start, live on localhost.</span><span lang="tr">Satış hattı, teklifler, takip taslakları, müşteriler, faturalar ve ekip çalışma alanları; hepsi size ait tek bir uygulamada. Yalnızca Node.js’in yerleşik modülleri, sıfır npm bağımlılığı, tek dosyada SQLite, Stripe abonelikleri ve Resend e-postası hazır, sıkı güvenlik başlıkları. Zip’i açın, npm start deyin, localhost’ta çalışsın.</span></p>
+                <ul class="x-work__stack" lang="en-US" aria-label="Stack"><li>Node.js</li><li>SQLite</li><li>Stripe</li><li><span lang="en">Zero dependencies</span><span lang="tr">Sıfır bağımlılık</span></li></ul>
+                <div class="x-buy">
+                  <span class="x-price">$39</span>
+                  <a class="x-btn x-btn--ink x-btn--sm" href="https://sarvinbh.gumroad.com/l/dealkiln" target="_blank" rel="noopener"><span lang="en">Get it on Gumroad</span><span lang="tr">Gumroad’da satın alın</span> <span aria-hidden="true">→</span></a>
+                </div>
               </div>
             </article>
             <article class="x-work" id="cbjzbo">
               <p class="x-work__idx" aria-hidden="true">vi</p>
               <div>
                 <h3><a href="https://sarvinbh.gumroad.com/l/cbjzbo" target="_blank" rel="noopener">ReviewReply AI: Google Review Reply Tool<span class="x-arrow" aria-hidden="true">↗</span></a></h3>
-                <p class="x-work__desc">Generate professional, friendly or apologetic replies to Google reviews in seconds. Full Next.js + Supabase source, dashboard, auth, usage limits, saved history, CSV bulk replies and a Chrome extension (MV3). About 30 minutes to set up.</p>
-                <ul class="x-work__stack" aria-label="Stack"><li>Next.js</li><li>Supabase</li><li>TailwindCSS</li><li>Chrome Extension</li></ul>
-                <p><a class="x-btn" href="https://sarvinbh.gumroad.com/l/cbjzbo" target="_blank" rel="noopener">Get it for $99</a></p>
+                <p class="x-work__desc"><span lang="en">Generate professional, friendly or apologetic replies to Google reviews in seconds. Full Next.js + Supabase source, dashboard, auth, usage limits, saved history, CSV bulk replies and a Chrome extension (MV3). About 30 minutes to set up.</span><span lang="tr">Google yorumlarına saniyeler içinde profesyonel, samimi ya da özür dileyen yanıtlar üretin. Next.js + Supabase kaynak kodunun tamamı, panel, kimlik doğrulama, kullanım limitleri, kayıtlı geçmiş, CSV ile toplu yanıt ve bir Chrome eklentisi (MV3). Kurulumu yaklaşık 30 dakika sürer.</span></p>
+                <ul class="x-work__stack" lang="en-US" aria-label="Stack"><li>Next.js</li><li>Supabase</li><li>TailwindCSS</li><li>Chrome Extension</li></ul>
+                <div class="x-buy">
+                  <span class="x-price">$99</span>
+                  <a class="x-btn x-btn--ink x-btn--sm" href="https://sarvinbh.gumroad.com/l/cbjzbo" target="_blank" rel="noopener"><span lang="en">Get it on Gumroad</span><span lang="tr">Gumroad’da satın alın</span> <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="free" aria-labelledby="free-h">
+          <div class="x-sec__head">
+            <p class="x-num" aria-hidden="true">02</p>
+            <h2 id="free-h"><span lang="en">Free starters</span><span lang="tr">Ücretsiz başlangıç sürümleri</span></h2>
+            <p class="x-sec__kicker"><span lang="en">MIT, on GitHub. Try them first, then pick up the full kits above.</span><span lang="tr">MIT lisanslı, GitHub’da. Önce bunları deneyin, sonra yukarıdaki tam kitlere geçin.</span></p>
+          </div>
+          <div class="x-works">
+            <article class="x-work">
+              <p class="x-work__idx" aria-hidden="true">i</p>
+              <div>
+                <h3><a href="https://github.com/sarvin-tech/whatsapp-booking-bot-lite" target="_blank" rel="noopener">whatsapp-booking-bot-lite<span class="x-arrow" aria-hidden="true">↗</span></a></h3>
+                <p class="x-work__desc"><span lang="en">A small signed-webhook booking bot.</span><span lang="tr">İmzalı webhook kullanan küçük bir randevu botu.</span></p>
+              </div>
+            </article>
+            <article class="x-work">
+              <p class="x-work__idx" aria-hidden="true">ii</p>
+              <div>
+                <h3><a href="https://github.com/sarvin-tech/whatsapp-telegram-inbox-lite" target="_blank" rel="noopener">whatsapp-telegram-inbox-lite<span class="x-arrow" aria-hidden="true">↗</span></a></h3>
+                <p class="x-work__desc"><span lang="en">WhatsApp + Telegram in one list with keyword auto-replies.</span><span lang="tr">Anahtar kelimeyle otomatik yanıt veren, tek listede WhatsApp + Telegram.</span></p>
               </div>
             </article>
           </div>
-        </div>
         </section>
       </main>
-      <footer class="x-foot"><a href="/">© 2026 Sarvin Behyad</a></footer>
-      </div>
+
+      <footer class="x-foot">
+        <div>
+          <p>© 2026 <span lang="en-US">Sarvin Behyad</span> · Ankara, <span lang="tr-TR">Türkiye</span></p>
+          <p><a href="https://www.linkedin.com/in/sarvin-the-automation-architect/" target="_blank" rel="noopener me" lang="en-US">LinkedIn ↗</a></p>
+          <p class="x-foot__credit">
+            <span lang="en">Designed &amp; built by Sarvin Behyad</span><span lang="tr">Tasarım ve geliştirme: Sarvin Behyad</span>
+          </p>
+        </div>
+        <a href="#top"><span lang="en">Back to top</span><span lang="tr">Başa dön</span> <span aria-hidden="true">↑</span></a>
+      </footer>
+    </div>
+    <script src="/x.js"></script>
   </body>
 </html>
