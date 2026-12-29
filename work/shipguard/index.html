@@ -39,12 +39,18 @@
     </script>
   </head>
   <body>
-    <header class="x-top" id="masthead">
-      <nav class="x-topnav" aria-label="Sections">
-        <a href="/">Home</a><a href="/#work">Work</a><a href="/kits/">Kits</a><a href="/#contact">Contact</a>
-      </nav>
-    </header>
-    <main id="main">
+    <div class="page x-page" id="top">
+      <header class="x-top" id="masthead">
+        <div class="x-top__in">
+          <a class="x-mark" href="/" aria-label="Sarvin Behyad"><span class="x-mark__full">Sarvin Behyad</span><span class="x-mark__short" aria-hidden="true">SB</span></a>
+          <div class="x-right">
+            <nav class="x-topnav" aria-label="Sections">
+              <a href="/#work">Work</a><a href="/kits/">Kits</a><a href="/#about">About</a><a href="/#contact">Contact</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+    <main class="main x-main" id="main">
       <section class="x-sec" aria-labelledby="sg-h">
         <div class="x-sec__head">
           <h1 id="sg-h">shipguard: a pre-launch security scanner, and what hand-checking every finding taught me</h1>
@@ -87,5 +93,6 @@
       </section>
     </main>
     <footer class="x-foot"><a href="/">© 2026 Sarvin Behyad</a></footer>
+      </div>
   </body>
 </html>

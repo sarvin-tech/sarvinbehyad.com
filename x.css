@@ -1140,3 +1140,12 @@
           font-size: 7pt;
         }
       }
+
+/* Subpages (kits, case studies) */
+.x-sec__head h1 {
+  margin-top: 12px;
+  font: 400 clamp(28px, 3.4vw, 42px) / 1.05 var(--x-serif);
+  letter-spacing: -0.015em;
+}
+.x-sec__body > .x-sec__kicker { margin-top: 0; margin-bottom: 18px; max-width: 62ch; }
+.x-sec__body > .x-works { margin-top: 28px; }
