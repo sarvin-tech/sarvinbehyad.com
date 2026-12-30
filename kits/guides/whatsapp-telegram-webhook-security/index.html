@@ -1,0 +1,236 @@
+<!doctype html>
+<!--
+  Designed & engineered by Sarvin Behyad — https://sarvinbehyad.com
+  © 2026 Sarvin Behyad. All rights reserved.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WhatsApp and Telegram webhooks: verify them properly in Node.js | Sarvin Behyad</title>
+    <meta name="description" content="How WhatsApp signs webhooks (HMAC over the raw body) and how Telegram does it (secret token header), plus retries and keyword auto-replies, with MIT TypeScript code." />
+    <link rel="canonical" href="https://sarvinbehyad.com/kits/guides/whatsapp-telegram-webhook-security/" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Sarvin Behyad" />
+    <meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f8f5ef'/%3E%3Crect x='4.5' y='4.5' width='55' height='55' rx='10' fill='none' stroke='%23a1794a' stroke-width='1'/%3E%3Ctext x='32' y='42.5' text-anchor='middle' font-family='Didot,Bodoni 72,Georgia,Times New Roman,serif' font-size='28' letter-spacing='-1' fill='%231a1916'%3ESB%3C/text%3E%3C/svg%3E"
+    />
+    <script>
+      /* Designed & engineered by Sarvin Behyad — https://sarvinbehyad.com */
+      (function () {
+        var d = document.documentElement, l = "en", nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+        try {
+          var s = localStorage.getItem("sb-lang");
+          l = s === "en" || s === "tr" ? s : /^tr/i.test(nav) ? "tr" : "en";
+        } catch (e) {
+          l = /^tr/i.test(nav) ? "tr" : "en";
+        }
+        d.lang = l;
+        d.classList.add("x-js");
+      })();
+    </script>
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sarvin Behyad" />
+    <meta property="og:title" content="WhatsApp and Telegram webhooks: verify them properly in Node.js" />
+    <meta property="og:description" content="How WhatsApp signs webhooks (HMAC over the raw body) and how Telegram does it (secret token header), plus retries and keyword auto-replies, with MIT TypeScript code." />
+    <meta property="og:url" content="https://sarvinbehyad.com/kits/guides/whatsapp-telegram-webhook-security/" />
+    <meta property="og:image" content="https://sarvinbehyad.com/sarvin-hero.jpg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="WhatsApp and Telegram webhooks: verify them properly in Node.js" />
+    <meta name="twitter:description" content="How WhatsApp signs webhooks (HMAC over the raw body) and how Telegram does it (secret token header), plus retries and keyword auto-replies, with MIT TypeScript code." />
+    <meta name="twitter:image" content="https://sarvinbehyad.com/sarvin-hero.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap"
+    />
+    <link rel="stylesheet" href="/site.css" />
+    <link rel="stylesheet" href="/x.css" />
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "WhatsApp and Telegram webhooks: verify them properly in Node.js",
+ "description": "How WhatsApp signs webhooks (HMAC over the raw body) and how Telegram does it (secret token header), plus retries and keyword auto-replies, with MIT TypeScript code.",
+ "url": "https://sarvinbehyad.com/kits/guides/whatsapp-telegram-webhook-security/",
+ "mainEntityOfPage": "https://sarvinbehyad.com/kits/guides/whatsapp-telegram-webhook-security/",
+ "inLanguage": "en",
+ "datePublished": "2026-12-30",
+ "dateModified": "2026-12-30",
+ "author": {
+  "@id": "https://sarvinbehyad.com/#person"
+ },
+ "publisher": {
+  "@id": "https://asamentis.com/#organization"
+ },
+ "about": {
+  "@type": "SoftwareSourceCode",
+  "codeRepository": "https://github.com/sarvin-tech/whatsapp-telegram-inbox-lite",
+  "programmingLanguage": "TypeScript",
+  "license": "https://opensource.org/licenses/MIT"
+ }
+}
+    </script>
+  </head>
+  <body>
+    <div class="page x-page x-sub" id="top">
+      <a class="x-skip" href="#main"><span lang="en">Skip to content</span><span lang="tr">İçeriğe geç</span></a>
+      <header class="x-top" id="masthead" data-stuck="1">
+        <div class="x-top__in">
+          <a class="x-mark" href="/" aria-label="Sarvin Behyad"
+            ><span class="x-mark__full">Sarvin Behyad</span><span class="x-mark__short" aria-hidden="true">SB</span></a
+          >
+          <div class="x-right">
+            <nav class="x-topnav" id="topnav" aria-label="Sections">
+              <a href="/#work" aria-current="page"><span lang="en">Work</span><span lang="tr">Çalışmalar</span></a>
+              <a href="/kits/"><span lang="en">Kits</span><span lang="tr">Kitler</span></a>
+              <a href="/#about"><span lang="en">About</span><span lang="tr">Hakkında</span></a>
+              <a href="/#contact"><span lang="en">Contact</span><span lang="tr">İletişim</span></a>
+            </nav>
+            <div class="x-lang" role="group" aria-label="Language / Dil">
+              <button type="button" data-set-lang="en" aria-pressed="true" aria-label="English">EN</button
+              ><span aria-hidden="true">/</span
+              ><button type="button" data-set-lang="tr" aria-pressed="false" aria-label="Türkçe">TR</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main x-main" id="main">
+        <header class="x-pagehead">
+          <p class="x-num"><span lang="en">Guide</span><span lang="tr">Rehber</span></p>
+          <h1>WhatsApp and Telegram webhooks: verify them properly in Node.js</h1>
+          <p class="x-pagehead__lede">By <a href="/">Sarvin Behyad</a>. Free source code on <a href="https://github.com/sarvin-tech/whatsapp-telegram-inbox-lite" target="_blank" rel="noopener">GitHub</a>, MIT licence. More in <a href="/kits/">Kits</a>.</p>
+          <ul class="x-pagehead__meta"><li lang="en-US">TypeScript</li><li lang="en-US">WhatsApp</li><li lang="en-US">Telegram</li><li><time datetime="2026-12-30">30 Dec 2026</time></li></ul>
+        </header>
+        <section class="x-sec" aria-label="Guide">
+          <article class="x-prose" lang="en-US">
+<p>If you take messages from both WhatsApp and Telegram, you get two
+webhooks with two different security models. Mixing them up is an easy
+way to end up with an endpoint anyone can post fake messages to. Here is
+how each one works, with code from a small open-source inbox that puts
+both channels in one list: <a
+href="https://github.com/sarvin-tech/whatsapp-telegram-inbox-lite">whatsapp-telegram-inbox-lite</a>
+(MIT, TypeScript, no runtime dependencies).</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/sarvin-tech/whatsapp-telegram-inbox-lite</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> whatsapp-telegram-inbox-lite</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install <span class="kw">&amp;&amp;</span> <span class="ex">npm</span> test</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run demo   <span class="co"># open http://localhost:3000/inbox  (admin / demo)</span></span></code></pre></div>
+<h2 id="whatsapp-an-hmac-signature-over-the-raw-body">WhatsApp: an HMAC
+signature over the raw body</h2>
+<p>Meta signs every webhook <code>POST</code> with your app secret and
+sends the result in <code>X-Hub-Signature-256</code> as
+<code>sha256=&lt;hex&gt;</code>. You recompute the HMAC over the
+<strong>exact bytes</strong> you received and compare in constant
+time:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { createHmac<span class="op">,</span> timingSafeEqual } <span class="im">from</span> <span class="st">&quot;node:crypto&quot;</span><span class="op">;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">isValidWhatsAppSignature</span>(raw<span class="op">:</span> <span class="bu">Buffer</span><span class="op">,</span> header<span class="op">:</span> <span class="dt">string</span> <span class="op">|</span> <span class="dt">undefined</span><span class="op">,</span> secret<span class="op">:</span> <span class="dt">string</span>)<span class="op">:</span> <span class="dt">boolean</span> {</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>secret <span class="op">||</span> <span class="op">!</span>header<span class="op">?.</span><span class="fu">startsWith</span>(<span class="st">&quot;sha256=&quot;</span>)) <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> expected <span class="op">=</span> <span class="fu">createHmac</span>(<span class="st">&quot;sha256&quot;</span><span class="op">,</span> secret)<span class="op">.</span><span class="fu">update</span>(raw)<span class="op">.</span><span class="fu">digest</span>()<span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> given <span class="op">=</span> <span class="bu">Buffer</span><span class="op">.</span><span class="fu">from</span>(header<span class="op">.</span><span class="fu">slice</span>(<span class="dv">7</span>)<span class="op">,</span> <span class="st">&quot;hex&quot;</span>)<span class="op">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> given<span class="op">.</span><span class="at">length</span> <span class="op">===</span> expected<span class="op">.</span><span class="at">length</span> <span class="op">&amp;&amp;</span> <span class="fu">timingSafeEqual</span>(given<span class="op">,</span> expected)<span class="op">;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Two traps:</p>
+<ul>
+<li><strong>Parsed then re-serialised JSON is not the raw body.</strong>
+If middleware parses the request first, keep a copy of the raw buffer
+for the check.</li>
+<li><strong>An empty secret must fail closed.</strong> If the secret is
+an empty string because an env variable is missing, the function returns
+<code>false</code> instead of trusting everything.</li>
+</ul>
+<h2 id="telegram-a-shared-secret-token-in-a-header">Telegram: a shared
+secret token in a header</h2>
+<p>Telegram does not sign the body. Instead, when you register the
+webhook you choose a <code>secret_token</code>, and Telegram sends it
+back on every update in
+<code>X-Telegram-Bot-Api-Secret-Token</code>:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="st">&quot;https://api.telegram.org/bot&lt;TOKEN&gt;/setWebhook&quot;</span> <span class="dt">\</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> url=https://your-host/webhook/telegram <span class="dt">\</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-d</span> secret_token=<span class="op">&lt;</span>TELEGRAM_WEBHOOK_SECRET<span class="op">&gt;</span></span></code></pre></div>
+<p>The check is a plain comparison, but still a constant-time one:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">isValidTelegramSecret</span>(header<span class="op">:</span> <span class="dt">string</span> <span class="op">|</span> <span class="dt">undefined</span><span class="op">,</span> secret<span class="op">:</span> <span class="dt">string</span>)<span class="op">:</span> <span class="dt">boolean</span> {</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>secret <span class="op">||</span> <span class="op">!</span>header) <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> a <span class="op">=</span> <span class="bu">Buffer</span><span class="op">.</span><span class="fu">from</span>(header)<span class="op">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> b <span class="op">=</span> <span class="bu">Buffer</span><span class="op">.</span><span class="fu">from</span>(secret)<span class="op">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> a<span class="op">.</span><span class="at">length</span> <span class="op">===</span> b<span class="op">.</span><span class="at">length</span> <span class="op">&amp;&amp;</span> <span class="fu">timingSafeEqual</span>(a<span class="op">,</span> b)<span class="op">;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>If you never set <code>secret_token</code>, there is nothing to
+check, and your Telegram endpoint accepts any <code>POST</code> that
+looks like an update. Set it.</p>
+<h2 id="both-expect-retries">Both: expect retries</h2>
+<p>Both platforms retry when your server is slow or errors. Store a key
+per message (the WhatsApp message id, the Telegram
+<code>update_id</code>) and skip ones you have seen, or customers get
+the same auto-reply twice. In the inbox this is one method:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">markSeen</span>(key<span class="op">:</span> <span class="dt">string</span>)<span class="op">:</span> <span class="dt">boolean</span> {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="kw">this</span><span class="op">.</span><span class="at">seen</span><span class="op">.</span><span class="fu">has</span>(key)) <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">this</span><span class="op">.</span><span class="at">seen</span><span class="op">.</span><span class="fu">add</span>(key)<span class="op">;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>The real version also trims the set so it can't grow forever.</p>
+<h2 id="keyword-auto-replies-without-false-matches">Keyword auto-replies
+without false matches</h2>
+<p>The inbox answers common questions from <code>rules.json</code>.
+Matching whole words, not substrings, stops "open" from firing on
+"opener":</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> words <span class="op">=</span> (s<span class="op">:</span> <span class="dt">string</span>) <span class="kw">=&gt;</span> s<span class="op">.</span><span class="fu">toLocaleLowerCase</span>()<span class="op">.</span><span class="fu">split</span>(<span class="ss">/</span><span class="sc">[^\p{L}\p{N}]+</span><span class="ss">/u</span>)<span class="op">.</span><span class="fu">filter</span>(<span class="bu">Boolean</span>)<span class="op">;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">matchRule</span>(rules<span class="op">:</span> Rule[]<span class="op">,</span> text<span class="op">:</span> <span class="dt">string</span>) {</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> inText <span class="op">=</span> <span class="kw">new</span> <span class="bu">Set</span>(<span class="fu">words</span>(text))<span class="op">;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> rules<span class="op">.</span><span class="fu">find</span>((r) <span class="kw">=&gt;</span> r<span class="op">.</span><span class="at">keywords</span><span class="op">.</span><span class="fu">some</span>((k) <span class="kw">=&gt;</span> inText<span class="op">.</span><span class="fu">has</span>(k<span class="op">.</span><span class="fu">toLocaleLowerCase</span>()))) <span class="op">??</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>The Unicode property classes keep it working for Turkish, German and
+other non-English text.</p>
+<h2 id="one-more-escape-what-you-show">One more: escape what you
+show</h2>
+<p>Customer messages end up on an HTML page, so every message is escaped
+before it is rendered. A webhook payload is user input like any
+other.</p>
+<h2 id="where-to-go-from-here">Where to go from here</h2>
+<p>The lite repo is read-only and keeps messages in memory. If you need
+a real team inbox, I also sell <a
+href="https://sarvinbh.gumroad.com/l/twofold">Twofold</a>: replies from
+the browser with delivery status, WhatsApp's 24-hour window and approved
+templates built in, opt-in lists and paced broadcasts, contacts and
+tags, SQLite storage and a full test suite. Code
+<code>NEWYEAR2027</code> takes 30% off until 7 January 2027.</p>
+
+            <div class="x-cta">
+              <h2 id="contact">Need it set up for your business?</h2>
+              <p>I can install and configure any of the kits for you. Write to <a href="mailto:sarvin@sarvinbehyad.com">sarvin@sarvinbehyad.com</a> or see all <a href="/kits/">kits</a>.</p>
+              <div class="x-btns">
+                <a class="x-btn x-btn--ink" href="/kits/">See the kits <span aria-hidden="true">→</span></a>
+                <a class="x-btn x-btn--ink" href="https://github.com/sarvin-tech/whatsapp-telegram-inbox-lite" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="x-foot">
+        <div>
+          <p>© 2026 <span lang="en-US">Sarvin Behyad</span> · Ankara, <span lang="tr-TR">Türkiye</span></p>
+          <p><a href="https://www.linkedin.com/in/sarvin-the-automation-architect/" target="_blank" rel="noopener me" lang="en-US">LinkedIn ↗</a></p>
+          <p class="x-foot__credit">
+            <span lang="en">Designed &amp; built by Sarvin Behyad</span><span lang="tr">Tasarım ve geliştirme: Sarvin Behyad</span>
+          </p>
+        </div>
+        <a href="#top"><span lang="en">Back to top</span><span lang="tr">Başa dön</span> <span aria-hidden="true">↑</span></a>
+      </footer>
+    </div>
+    <script src="/x.js"></script>
+  </body>
+</html>

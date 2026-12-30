@@ -1,0 +1,276 @@
+<!doctype html>
+<!--
+  Designed & engineered by Sarvin Behyad — https://sarvinbehyad.com
+  © 2026 Sarvin Behyad. All rights reserved.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build a WhatsApp booking bot in TypeScript with the Cloud API (no SDK) | Sarvin Behyad</title>
+    <meta name="description" content="A small, readable WhatsApp booking bot on the official Cloud API: verify challenge, X-Hub-Signature-256 on the raw body, retry-safe replies and a slot picker. MIT source code." />
+    <link rel="canonical" href="https://sarvinbehyad.com/kits/guides/whatsapp-booking-bot-typescript/" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Sarvin Behyad" />
+    <meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f8f5ef'/%3E%3Crect x='4.5' y='4.5' width='55' height='55' rx='10' fill='none' stroke='%23a1794a' stroke-width='1'/%3E%3Ctext x='32' y='42.5' text-anchor='middle' font-family='Didot,Bodoni 72,Georgia,Times New Roman,serif' font-size='28' letter-spacing='-1' fill='%231a1916'%3ESB%3C/text%3E%3C/svg%3E"
+    />
+    <script>
+      /* Designed & engineered by Sarvin Behyad — https://sarvinbehyad.com */
+      (function () {
+        var d = document.documentElement, l = "en", nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+        try {
+          var s = localStorage.getItem("sb-lang");
+          l = s === "en" || s === "tr" ? s : /^tr/i.test(nav) ? "tr" : "en";
+        } catch (e) {
+          l = /^tr/i.test(nav) ? "tr" : "en";
+        }
+        d.lang = l;
+        d.classList.add("x-js");
+      })();
+    </script>
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sarvin Behyad" />
+    <meta property="og:title" content="Build a WhatsApp booking bot in TypeScript with the Cloud API (no SDK)" />
+    <meta property="og:description" content="A small, readable WhatsApp booking bot on the official Cloud API: verify challenge, X-Hub-Signature-256 on the raw body, retry-safe replies and a slot picker. MIT source code." />
+    <meta property="og:url" content="https://sarvinbehyad.com/kits/guides/whatsapp-booking-bot-typescript/" />
+    <meta property="og:image" content="https://sarvinbehyad.com/sarvin-hero.jpg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Build a WhatsApp booking bot in TypeScript with the Cloud API (no SDK)" />
+    <meta name="twitter:description" content="A small, readable WhatsApp booking bot on the official Cloud API: verify challenge, X-Hub-Signature-256 on the raw body, retry-safe replies and a slot picker. MIT source code." />
+    <meta name="twitter:image" content="https://sarvinbehyad.com/sarvin-hero.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap"
+    />
+    <link rel="stylesheet" href="/site.css" />
+    <link rel="stylesheet" href="/x.css" />
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Build a WhatsApp booking bot in TypeScript with the Cloud API (no SDK)",
+ "description": "A small, readable WhatsApp booking bot on the official Cloud API: verify challenge, X-Hub-Signature-256 on the raw body, retry-safe replies and a slot picker. MIT source code.",
+ "url": "https://sarvinbehyad.com/kits/guides/whatsapp-booking-bot-typescript/",
+ "mainEntityOfPage": "https://sarvinbehyad.com/kits/guides/whatsapp-booking-bot-typescript/",
+ "inLanguage": "en",
+ "datePublished": "2026-12-30",
+ "dateModified": "2026-12-30",
+ "author": {
+  "@id": "https://sarvinbehyad.com/#person"
+ },
+ "publisher": {
+  "@id": "https://asamentis.com/#organization"
+ },
+ "about": {
+  "@type": "SoftwareSourceCode",
+  "codeRepository": "https://github.com/sarvin-tech/whatsapp-booking-bot-lite",
+  "programmingLanguage": "TypeScript",
+  "license": "https://opensource.org/licenses/MIT"
+ }
+}
+    </script>
+  </head>
+  <body>
+    <div class="page x-page x-sub" id="top">
+      <a class="x-skip" href="#main"><span lang="en">Skip to content</span><span lang="tr">İçeriğe geç</span></a>
+      <header class="x-top" id="masthead" data-stuck="1">
+        <div class="x-top__in">
+          <a class="x-mark" href="/" aria-label="Sarvin Behyad"
+            ><span class="x-mark__full">Sarvin Behyad</span><span class="x-mark__short" aria-hidden="true">SB</span></a
+          >
+          <div class="x-right">
+            <nav class="x-topnav" id="topnav" aria-label="Sections">
+              <a href="/#work" aria-current="page"><span lang="en">Work</span><span lang="tr">Çalışmalar</span></a>
+              <a href="/kits/"><span lang="en">Kits</span><span lang="tr">Kitler</span></a>
+              <a href="/#about"><span lang="en">About</span><span lang="tr">Hakkında</span></a>
+              <a href="/#contact"><span lang="en">Contact</span><span lang="tr">İletişim</span></a>
+            </nav>
+            <div class="x-lang" role="group" aria-label="Language / Dil">
+              <button type="button" data-set-lang="en" aria-pressed="true" aria-label="English">EN</button
+              ><span aria-hidden="true">/</span
+              ><button type="button" data-set-lang="tr" aria-pressed="false" aria-label="Türkçe">TR</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main x-main" id="main">
+        <header class="x-pagehead">
+          <p class="x-num"><span lang="en">Guide</span><span lang="tr">Rehber</span></p>
+          <h1>Build a WhatsApp booking bot in TypeScript with the Cloud API (no SDK)</h1>
+          <p class="x-pagehead__lede">By <a href="/">Sarvin Behyad</a>. Free source code on <a href="https://github.com/sarvin-tech/whatsapp-booking-bot-lite" target="_blank" rel="noopener">GitHub</a>, MIT licence. More in <a href="/kits/">Kits</a>.</p>
+          <ul class="x-pagehead__meta"><li lang="en-US">TypeScript</li><li lang="en-US">Node.js</li><li lang="en-US">WhatsApp Cloud API</li><li><time datetime="2026-12-30">30 Dec 2026</time></li></ul>
+        </header>
+        <section class="x-sec" aria-label="Guide">
+          <article class="x-prose" lang="en-US">
+<p>Most WhatsApp booking bot tutorials start with an SDK, a database and
+a framework. I wanted the opposite: a bot small enough to read in one
+sitting, that talks to the official WhatsApp Cloud API directly and
+still gets the two security details right that most examples skip.</p>
+<p>The full source is MIT licensed: <a
+href="https://github.com/sarvin-tech/whatsapp-booking-bot-lite">whatsapp-booking-bot-lite
+on GitHub</a>. Node.js 20, TypeScript, zero runtime dependencies.</p>
+<h2 id="what-the-bot-does">What the bot does</h2>
+<p>A customer sends "hi" to your business number, picks a day and a time
+by replying with numbers, and confirms with "yes":</p>
+<pre><code>you&gt; hi
+bot&gt; Hi! Which day suits you?
+     1. Mon 4 Jan
+     2. Tue 5 Jan
+you&gt; 1
+bot&gt; Free times on Mon 4 Jan:
+     1. 09:00
+     2. 09:30
+you&gt; 2
+bot&gt; Book Mon 4 Jan at 09:30? Reply *yes* to confirm or *menu* to start over.
+you&gt; yes
+bot&gt; Booked: Mon 4 Jan at 09:30. See you then!</code></pre>
+<p>You can run this whole conversation in your terminal before you touch
+Meta's dashboard:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/sarvin-tech/whatsapp-booking-bot-lite</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> whatsapp-booking-bot-lite</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> test          <span class="co"># build + run the tests</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run simulate  <span class="co"># chat with the bot locally</span></span></code></pre></div>
+<h2 id="step-1-answer-metas-verification-challenge">Step 1: answer
+Meta's verification challenge</h2>
+<p>When you register a webhook URL, Meta sends a <code>GET</code>
+request with <code>hub.mode</code>, <code>hub.verify_token</code> and
+<code>hub.challenge</code>. You echo the challenge back only if the
+token matches the one you chose:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (req<span class="op">.</span><span class="at">method</span> <span class="op">===</span> <span class="st">&quot;GET&quot;</span>) {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> ok <span class="op">=</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    url<span class="op">.</span><span class="at">searchParams</span><span class="op">.</span><span class="fu">get</span>(<span class="st">&quot;hub.mode&quot;</span>) <span class="op">===</span> <span class="st">&quot;subscribe&quot;</span> <span class="op">&amp;&amp;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    config<span class="op">.</span><span class="at">verifyToken</span> <span class="op">!==</span> <span class="st">&quot;&quot;</span> <span class="op">&amp;&amp;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    url<span class="op">.</span><span class="at">searchParams</span><span class="op">.</span><span class="fu">get</span>(<span class="st">&quot;hub.verify_token&quot;</span>) <span class="op">===</span> config<span class="op">.</span><span class="at">verifyToken</span><span class="op">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">void</span> (ok</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">?</span> res<span class="op">.</span><span class="fu">writeHead</span>(<span class="dv">200</span>)<span class="op">.</span><span class="fu">end</span>(url<span class="op">.</span><span class="at">searchParams</span><span class="op">.</span><span class="fu">get</span>(<span class="st">&quot;hub.challenge&quot;</span>) <span class="op">??</span> <span class="st">&quot;&quot;</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">:</span> res<span class="op">.</span><span class="fu">writeHead</span>(<span class="dv">403</span>)<span class="op">.</span><span class="fu">end</span>(<span class="st">&quot;forbidden&quot;</span>))<span class="op">;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Note the <code>config.verifyToken !== ""</code> check. Without it, an
+unset environment variable would accept an empty token from anyone.</p>
+<h2 id="step-2-check-the-signature-on-the-raw-body">Step 2: check the
+signature on the raw body</h2>
+<p>Every <code>POST</code> from Meta carries an
+<code>X-Hub-Signature-256</code> header: <code>sha256=</code> followed
+by an HMAC-SHA256 of the request body, keyed with your app secret. The
+part people get wrong is <em>which</em> body. It has to be the exact
+bytes Meta sent. If you let a framework parse the JSON first and then
+call <code>JSON.stringify</code> on it, the bytes can change and valid
+requests start failing (or you give up and skip the check).</p>
+<p>So the server reads the raw buffer, checks it, and only then
+parses:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { createHmac<span class="op">,</span> timingSafeEqual } <span class="im">from</span> <span class="st">&quot;node:crypto&quot;</span><span class="op">;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">isValidSignature</span>(rawBody<span class="op">:</span> <span class="bu">Buffer</span><span class="op">,</span> header<span class="op">:</span> <span class="dt">string</span> <span class="op">|</span> <span class="dt">undefined</span><span class="op">,</span> appSecret<span class="op">:</span> <span class="dt">string</span>)<span class="op">:</span> <span class="dt">boolean</span> {</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>appSecret <span class="op">||</span> <span class="op">!</span>header <span class="op">||</span> <span class="op">!</span>header<span class="op">.</span><span class="fu">startsWith</span>(<span class="st">&quot;sha256=&quot;</span>)) <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> expected <span class="op">=</span> <span class="fu">createHmac</span>(<span class="st">&quot;sha256&quot;</span><span class="op">,</span> appSecret)<span class="op">.</span><span class="fu">update</span>(rawBody)<span class="op">.</span><span class="fu">digest</span>()<span class="op">;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> given <span class="op">=</span> <span class="bu">Buffer</span><span class="op">.</span><span class="fu">from</span>(header<span class="op">.</span><span class="fu">slice</span>(<span class="st">&quot;sha256=&quot;</span><span class="op">.</span><span class="at">length</span>)<span class="op">,</span> <span class="st">&quot;hex&quot;</span>)<span class="op">;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (given<span class="op">.</span><span class="at">length</span> <span class="op">!==</span> expected<span class="op">.</span><span class="at">length</span>) <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">timingSafeEqual</span>(given<span class="op">,</span> expected)<span class="op">;</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><code>timingSafeEqual</code> compares in constant time, and the
+length check comes first because <code>timingSafeEqual</code> throws on
+buffers of different length. Anything unsigned gets a
+<code>401</code>.</p>
+<h2 id="step-3-handle-each-message-only-once">Step 3: handle each
+message only once</h2>
+<p>If your server is slow to answer or returns an error, Meta sends the
+same webhook again. A naive bot then replies twice. The fix is to
+remember message ids you already handled, and to forget an id again if
+sending the reply failed, so Meta's retry gets a second chance:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (<span class="kw">const</span> msg <span class="kw">of</span> <span class="fu">extractTexts</span>(payload)) {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (seen<span class="op">.</span><span class="fu">has</span>(msg<span class="op">.</span><span class="at">id</span>)) <span class="cf">continue</span><span class="op">;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  seen<span class="op">.</span><span class="fu">add</span>(msg<span class="op">.</span><span class="at">id</span>)<span class="op">;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">try</span> {</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">await</span> sender<span class="op">.</span><span class="fu">sendText</span>(msg<span class="op">.</span><span class="at">from</span><span class="op">,</span> bot<span class="op">.</span><span class="fu">handle</span>(msg<span class="op">.</span><span class="at">from</span><span class="op">,</span> msg<span class="op">.</span><span class="at">text</span>))<span class="op">;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">catch</span> (err) {</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    seen<span class="op">.</span><span class="fu">delete</span>(msg<span class="op">.</span><span class="at">id</span>)<span class="op">;</span> <span class="co">// let Meta&#39;s retry try again</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">throw</span> err<span class="op">;</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h2 id="step-4-the-conversation-is-a-tiny-state-machine">Step 4: the
+conversation is a tiny state machine</h2>
+<p>Each phone number is in one of four states: idle, picking a day,
+picking a time, or confirming. The bot keeps that in a <code>Map</code>,
+and two words work from anywhere: "menu" starts over, "my booking" lists
+what you booked. Slots come from simple opening hours
+(<code>OPEN_HOUR</code>, <code>CLOSE_HOUR</code>,
+<code>SLOT_MINUTES</code>, <code>DAYS_AHEAD</code>), and the store
+refuses a slot that is already taken, so two people can't book 09:30 on
+the same day.</p>
+<h2 id="step-5-send-replies-through-the-cloud-api">Step 5: send replies
+through the Cloud API</h2>
+<p>Sending is one <code>fetch</code> call, no SDK:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">await</span> <span class="fu">fetch</span>(<span class="vs">`https://graph.facebook.com/v21.0/</span><span class="sc">${</span>phoneNumberId<span class="sc">}</span><span class="vs">/messages`</span><span class="op">,</span> {</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  method<span class="op">:</span> <span class="st">&quot;POST&quot;</span><span class="op">,</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  headers<span class="op">:</span> { Authorization<span class="op">:</span> <span class="vs">`Bearer </span><span class="sc">${</span>token<span class="sc">}</span><span class="vs">`</span><span class="op">,</span> <span class="st">&quot;Content-Type&quot;</span><span class="op">:</span> <span class="st">&quot;application/json&quot;</span> }<span class="op">,</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  body<span class="op">:</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>({ messaging_product<span class="op">:</span> <span class="st">&quot;whatsapp&quot;</span><span class="op">,</span> to<span class="op">,</span> type<span class="op">:</span> <span class="st">&quot;text&quot;</span><span class="op">,</span> text<span class="op">:</span> { body } })<span class="op">,</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
+<h2 id="connect-a-real-number">Connect a real number</h2>
+<ol type="1">
+<li>Create an app in the Meta developer dashboard and add the WhatsApp
+product.</li>
+<li>Copy <code>.env.example</code> to <code>.env</code> and fill in the
+token, phone number id, app secret and a verify token of your
+choice.</li>
+<li><code>npm run build</code>, then
+<code>node --env-file=.env dist/src/server.js</code>.</li>
+<li>Expose port 3000 over HTTPS and set the webhook URL to
+<code>https://your-host/webhook</code>. Subscribe to
+<code>messages</code>.</li>
+</ol>
+<h2 id="what-this-version-leaves-out-on-purpose">What this version
+leaves out on purpose</h2>
+<p>Bookings live in memory, so a restart wipes them. One calendar,
+Monday to Friday, plain-text replies, no reschedule, no reminders, no
+admin page. That keeps it readable, and it is enough to learn the moving
+parts.</p>
+<p>If you need it for a real business, I also sell a full version, the
+<a
+href="https://sarvinbh.gumroad.com/l/whatsapp-booking-starter-kit">WhatsApp
+Booking Starter Kit</a>: PostgreSQL with a database-level guard against
+double booking, reschedule and cancel from the chat, reminders 24 hours
+before, several services, tappable buttons, an admin page, English,
+Turkish and German, and 52 tests. Code <code>NEWYEAR2027</code> takes
+30% off until 7 January 2027.</p>
+<p>Questions or bugs: open an issue on the repo.</p>
+
+            <div class="x-cta">
+              <h2 id="contact">Need it set up for your business?</h2>
+              <p>I can install and configure any of the kits for you. Write to <a href="mailto:sarvin@sarvinbehyad.com">sarvin@sarvinbehyad.com</a> or see all <a href="/kits/">kits</a>.</p>
+              <div class="x-btns">
+                <a class="x-btn x-btn--ink" href="/kits/">See the kits <span aria-hidden="true">→</span></a>
+                <a class="x-btn x-btn--ink" href="https://github.com/sarvin-tech/whatsapp-booking-bot-lite" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="x-foot">
+        <div>
+          <p>© 2026 <span lang="en-US">Sarvin Behyad</span> · Ankara, <span lang="tr-TR">Türkiye</span></p>
+          <p><a href="https://www.linkedin.com/in/sarvin-the-automation-architect/" target="_blank" rel="noopener me" lang="en-US">LinkedIn ↗</a></p>
+          <p class="x-foot__credit">
+            <span lang="en">Designed &amp; built by Sarvin Behyad</span><span lang="tr">Tasarım ve geliştirme: Sarvin Behyad</span>
+          </p>
+        </div>
+        <a href="#top"><span lang="en">Back to top</span><span lang="tr">Başa dön</span> <span aria-hidden="true">↑</span></a>
+      </footer>
+    </div>
+    <script src="/x.js"></script>
+  </body>
+</html>
