@@ -1,0 +1,164 @@
+<!doctype html>
+<!--
+  Designed & engineered by Sarvin Behyad — https://sarvinbehyad.com
+  © 2026 Sarvin Behyad. All rights reserved.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fawtara Forge: building and validating Oman PINT OM e-invoices in Node.js | Sarvin Behyad</title>
+    <meta name="description" content="How Fawtara Forge, a Node.js and TypeScript kit by Sarvin Behyad, builds Oman Fawtara e-invoices in the Peppol PINT OM format and checks them with the official Schematron rules inside Node, with no Java and no hosted service." />
+    <link rel="canonical" href="https://sarvinbehyad.com/work/fawtara-forge/" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Sarvin Behyad" />
+    <meta name="theme-color" content="#f8f5ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f8f5ef'/%3E%3Crect x='4.5' y='4.5' width='55' height='55' rx='10' fill='none' stroke='%23a1794a' stroke-width='1'/%3E%3Ctext x='32' y='42.5' text-anchor='middle' font-family='Didot,Bodoni 72,Georgia,Times New Roman,serif' font-size='28' letter-spacing='-1' fill='%231a1916'%3ESB%3C/text%3E%3C/svg%3E"
+    />
+    <script>
+      /* Designed & engineered by Sarvin Behyad — https://sarvinbehyad.com */
+      (function () {
+        var d = document.documentElement, l = "en", nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+        try {
+          var s = localStorage.getItem("sb-lang");
+          l = s === "en" || s === "tr" ? s : /^tr/i.test(nav) ? "tr" : "en";
+        } catch (e) {
+          l = /^tr/i.test(nav) ? "tr" : "en";
+        }
+        d.lang = l;
+        d.classList.add("x-js");
+      })();
+    </script>
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Sarvin Behyad" />
+    <meta property="og:title" content="Fawtara Forge: Oman PINT OM e-invoices in Node.js" />
+    <meta property="og:description" content="How the kit builds Oman e-invoices and checks them against the official rules, and where its limits are." />
+    <meta property="og:url" content="https://sarvinbehyad.com/work/fawtara-forge/" />
+    <meta property="og:image" content="https://sarvinbehyad.com/sarvin-hero.jpg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fawtara Forge: Oman PINT OM e-invoices in Node.js" />
+    <meta name="twitter:description" content="How the kit builds Oman e-invoices and checks them against the official rules, and where its limits are." />
+    <meta name="twitter:image" content="https://sarvinbehyad.com/sarvin-hero.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap"
+    />
+    <link rel="stylesheet" href="/site.css" />
+    <link rel="stylesheet" href="/x.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Fawtara Forge: building and validating Oman PINT OM e-invoices in Node.js",
+  "description": "How the Fawtara Forge kit builds Oman Fawtara e-invoices in the Peppol PINT OM format and validates them with the official Schematron rules inside Node.",
+  "url": "https://sarvinbehyad.com/work/fawtara-forge/",
+  "mainEntityOfPage": "https://sarvinbehyad.com/work/fawtara-forge/",
+  "inLanguage": "en",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": { "@id": "https://sarvinbehyad.com/#person" },
+  "publisher": { "@id": "https://asamentis.com/#organization" },
+  "about": {
+    "@type": "SoftwareSourceCode",
+    "name": "Fawtara Forge",
+    "url": "https://sarvinbh.gumroad.com/l/fawtara-forge",
+    "programmingLanguage": "TypeScript",
+    "author": { "@id": "https://sarvinbehyad.com/#person" }
+  }
+}
+    </script>
+  </head>
+  <body>
+    <div class="page x-page x-sub" id="top">
+      <a class="x-skip" href="#main"><span lang="en">Skip to content</span><span lang="tr">İçeriğe geç</span></a>
+      <header class="x-top" id="masthead" data-stuck="1">
+        <div class="x-top__in">
+          <a class="x-mark" href="/" aria-label="Sarvin Behyad"
+            ><span class="x-mark__full">Sarvin Behyad</span><span class="x-mark__short" aria-hidden="true">SB</span></a
+          >
+          <div class="x-right">
+            <nav class="x-topnav" id="topnav" aria-label="Sections">
+              <a href="/#work" aria-current="page"><span lang="en">Work</span><span lang="tr">Çalışmalar</span></a>
+              <a href="/kits/"><span lang="en">Kits</span><span lang="tr">Kitler</span></a>
+              <a href="/#about"><span lang="en">About</span><span lang="tr">Hakkında</span></a>
+              <a href="/#contact"><span lang="en">Contact</span><span lang="tr">İletişim</span></a>
+            </nav>
+            <div class="x-lang" role="group" aria-label="Language / Dil">
+              <button type="button" data-set-lang="en" aria-pressed="true" aria-label="English">EN</button
+              ><span aria-hidden="true">/</span
+              ><button type="button" data-set-lang="tr" aria-pressed="false" aria-label="Türkçe">TR</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main x-main" id="main">
+        <header class="x-pagehead">
+          <p class="x-num">Case study</p>
+          <h1>Fawtara Forge: building Oman e-invoices in Node.js, and <em>checking them against the official rules</em></h1>
+          <p class="x-pagehead__lede">A source code kit by <a href="/">Sarvin Behyad</a>, founder of <a href="https://asamentis.com/">ASAMENTIS</a>. Listed with the other <a href="/kits/">kits</a>.</p>
+          <ul class="x-pagehead__meta">
+            <li lang="en-US">TypeScript</li><li lang="en-US">Node.js</li><li lang="en-US">Peppol PINT OM</li><li><time datetime="2026-12-30">30 Dec 2026</time></li>
+          </ul>
+        </header>
+        <section class="x-sec" aria-label="Case study">
+          <article class="x-prose">
+            <h2 id="problem">The problem</h2>
+            <p>Oman is introducing e-invoicing, called Fawtara. Once a business is in scope, its billing system, POS or web shop has to produce each invoice as XML in the Peppol PINT OM format and pass it to an accredited service provider. Teams that already have software need the XML part to be correct, and they need to know that it is correct before the provider rejects it.</p>
+            <h2 id="built">What the kit does</h2>
+            <p>Fawtara Forge takes plain JSON and produces UBL 2.1 XML for tax invoices, debit notes and credit notes. It handles full and simplified invoices, the VAT categories (standard rate, zero-rated, exempt and out of scope), and invoices in OMR or a foreign currency. It also builds the 20-character transaction-type code and a stable version-5 UUID, so the developer does not have to.</p>
+            <p>Money is handled with exact decimal maths, with baisa precision on lines and two-decimal document totals, the way the official validation rules recompute them. Floating point numbers are what usually break an invoice at the last cent.</p>
+            <h2 id="checking">The part that mattered: checking the output</h2>
+            <p>Generating XML is the easy half. The kit validates every file with the official PINT OM validation rules, the Schematron published by OpenPeppol for the Oman Tax Authority, and it runs them inside Node. There is no Java dependency and no hosted service, so invoice data stays on the developer's machine. An optional check against the OASIS UBL 2.1 schema is also available.</p>
+            <p>Failures are written to be read. Input mistakes are explained in plain words before any XML is made, and rule failures come back with the official rule id and the place in the file. A command line tool builds files and also checks XML produced by any other system, which makes it useful for testing an existing integration.</p>
+            <h2 id="tests">How it was tested</h2>
+            <p>The kit ships with 98 automated tests. They include all 40 official sample invoices, and 10 invoices that are broken on purpose and must fail with the right rule. There are also 10 worked examples, each passing the official rules and the schema, and a field map from every JSON field to the PINT OM business term.</p>
+            <h2 id="limits">Honest limits</h2>
+            <ul>
+              <li>It was built and tested against PINT OM Billing 1.0.1 on Node.js 22 on Linux. It has not been tested on Windows or macOS yet.</li>
+              <li>It is not certified or endorsed by the Oman Tax Authority, OpenPeppol or any service provider, and it is not tax advice. A pass means the file meets the published rules; a provider may add its own checks.</li>
+              <li>It makes and checks the file. It does not sign or send it; the accredited service provider does that.</li>
+              <li>Not covered yet: self-billing, third-party invoices, import of goods and services, profit margin, special zones, prepayment, and document-level allowances and charges.</li>
+            </ul>
+            <h2 id="details">Where to find it</h2>
+            <ul>
+              <li><a href="https://sarvinbh.gumroad.com/l/fawtara-forge" target="_blank" rel="noopener">Fawtara Forge on Gumroad</a></li>
+              <li><a href="/kits/">All source code kits</a></li>
+              <li>Related work: the <a href="/work/shipguard/">shipguard case study</a>, and the e-invoicing integration services at <a href="https://asamentis.com/">ASAMENTIS</a></li>
+            </ul>
+            <div class="x-cta">
+              <h2 id="contact">Need e-invoicing connected to your system?</h2>
+              <p>I build and rescue business software, including integrations with national e-invoicing frameworks in the Gulf. Write to <a href="mailto:sarvin@sarvinbehyad.com">sarvin@sarvinbehyad.com</a> or see <a href="https://asamentis.com/">ASAMENTIS</a>.</p>
+              <div class="x-btns">
+                <a class="x-btn x-btn--ink" href="mailto:sarvin@sarvinbehyad.com">Start a project <span aria-hidden="true">→</span></a>
+                <a class="x-btn x-btn--ink" href="https://sarvinbh.gumroad.com/l/fawtara-forge" target="_blank" rel="noopener">View the kit <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="x-foot">
+        <div>
+          <p>© 2026 <span lang="en-US">Sarvin Behyad</span> · Ankara, <span lang="tr-TR">Türkiye</span></p>
+          <p><a href="https://www.linkedin.com/in/sarvin-the-automation-architect/" target="_blank" rel="noopener me" lang="en-US">LinkedIn ↗</a></p>
+          <p class="x-foot__credit">
+            <span lang="en">Designed &amp; built by Sarvin Behyad</span><span lang="tr">Tasarım ve geliştirme: Sarvin Behyad</span>
+          </p>
+        </div>
+        <a href="#top"><span lang="en">Back to top</span><span lang="tr">Başa dön</span> <span aria-hidden="true">↑</span></a>
+      </footer>
+    </div>
+    <script src="/x.js"></script>
+  </body>
+</html>
