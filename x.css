@@ -1378,3 +1378,63 @@
 .x-cta .x-btns {
   margin-top: 20px;
 }
+
+/* At-a-glance facts + FAQ */
+.x-facts {
+  display: grid;
+  gap: 0;
+  max-width: 72ch;
+  margin: clamp(26px, 3vw, 36px) 0 0;
+  border-top: 1px solid var(--stroke-primary);
+}
+.x-facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 6px 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--stroke-primary);
+}
+.x-facts dt {
+  font: 400 var(--size-caption) / 1.6 var(--sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--x-gold);
+}
+.x-facts dd {
+  margin: 0;
+  font: var(--weight-regular) var(--size-prose) / 1.6 var(--sans);
+  color: var(--text-secondary);
+}
+.x-facts dd a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--x-gold);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.x-faq {
+  max-width: 72ch;
+}
+.x-faq details {
+  border-top: 1px solid var(--stroke-primary);
+  padding: 4px 0;
+}
+.x-faq details:last-child {
+  border-bottom: 1px solid var(--stroke-primary);
+}
+.x-faq summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font: var(--weight-medium, 500) var(--size-prose) / 1.5 var(--sans);
+  color: var(--text-primary);
+}
+.x-faq details p {
+  padding: 0 0 16px;
+  font: var(--weight-regular) var(--size-prose) / 1.65 var(--sans);
+  color: var(--text-secondary);
+}
+@media (max-width: 640px) {
+  .x-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
