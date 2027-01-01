@@ -1,0 +1,46 @@
+# Sarvin Behyad
+
+> Sarvin Behyad is a senior full-stack engineer based in Ankara, Türkiye, with about ten years of building software, working remotely with clients worldwide. Founder of the software company ASAMENTIS (https://asamentis.com). Builds TypeScript, React/Next.js, Node.js and Python products, messaging and payment integrations, and automation, and sells tested source code kits on Gumroad.
+
+This site has the profile and selected work, a catalogue of source code kits, free open-source starters, and technical guides. Prices below are in USD, one-time payments on Gumroad, and are the starting licence for each kit; team and agency licences cost more and are listed on each Gumroad page.
+
+## Main pages
+
+- [Home and profile](https://sarvinbehyad.com/): who Sarvin Behyad is, selected work, and how to start a project
+- [Source code kits](https://sarvinbehyad.com/kits/): all paid kits with prices, free starters, and answers to common questions
+- [Contact](https://sarvinbehyad.com/#contact): start a project or ask about a kit
+
+## Source code kits (paid, on Gumroad)
+
+- [WhatsApp Appointment Booking Bot: Starter Kit](https://sarvinbh.gumroad.com/l/whatsapp-booking-starter-kit): from $29. Customers book, reschedule and cancel on WhatsApp via the official Cloud API; Postgres prevents double booking; reminders, admin page, EN/TR/DE, chat simulator. TypeScript, 52 tests.
+- [Twofold: WhatsApp + Telegram Team Inbox Kit](https://sarvinbh.gumroad.com/l/twofold): from $39. One browser inbox for WhatsApp and Telegram with read status, keyword auto-replies, opt-in and broadcasts. TypeScript, 53 tests.
+- [WhatsApp Business Kits Bundle](https://sarvinbh.gumroad.com/l/whatsapp-business-kits-bundle): $49 for both WhatsApp kits above.
+- [shipguard Pro](https://sarvinbh.gumroad.com/l/shipguard-pro): $39. A GitHub Action and CLI that posts one security summary on each pull request, with extra checks for Supabase, Firebase and Next.js apps. Add-on to the free MIT shipguard scanner.
+- [Fawtara Forge: Oman e-invoice (PINT OM) kit](https://sarvinbh.gumroad.com/l/fawtara-forge): from $79. Builds Oman Fawtara e-invoices (Peppol PINT OM, UBL 2.1) from JSON and validates them with the official Schematron rules inside Node.js. 98 tests. Details: https://sarvinbehyad.com/work/fawtara-forge/
+- [Dealkiln: Self-Hosted Agency Sales App](https://sarvinbh.gumroad.com/l/dealkiln): from $39. Pipeline, proposals, clients, invoices and team workspaces in one Node.js app with zero npm dependencies and SQLite.
+- [ReviewReply AI: Google Review Reply Tool](https://sarvinbh.gumroad.com/l/cbjzbo): from $99. Next.js + Supabase app and Chrome extension that drafts replies to Google reviews.
+- [Botswain: Telegram Shop & Bot Starter Kit](https://sarvinbh.gumroad.com/l/botswain): from $29. A Telegram store with catalog, cart, checkout in Telegram Stars, orders and refunds, managed from Telegram. TypeScript, 166 tests.
+- [Soapbark: EUDR Due Diligence Kit for TypeScript](https://sarvinbh.gumroad.com/l/soapbark): from $149. TRACES V4 SOAP client, GeoJSON plot validator and DDS builder for EU Deforestation Regulation due diligence statements, with a mock TRACES server. 150 tests.
+- [P11Done: UK Payrolled Benefits in Kind Kit for TypeScript](https://sarvinbh.gumroad.com/l/p11done): from $149. Works out 2027-28 cash equivalents for payrolled benefits, reports Class 1A and writes and checks the FPS 2027-28 Benefits XML against the official HMRC schema. 45 tests.
+
+The e-invoicing and compliance kits follow published official rules but are not certified or endorsed by any tax authority and are not tax or legal advice.
+
+## Free and open source (MIT, on GitHub)
+
+- [shipguard](https://github.com/sarvin-tech/shipguard): pre-launch security scanner for Supabase, Firebase and Next.js apps. Case study: https://sarvinbehyad.com/work/shipguard/
+- [whatsapp-booking-bot-lite](https://github.com/sarvin-tech/whatsapp-booking-bot-lite): small WhatsApp booking bot with a signed webhook
+- [whatsapp-telegram-inbox-lite](https://github.com/sarvin-tech/whatsapp-telegram-inbox-lite): WhatsApp and Telegram in one list with keyword auto-replies
+- [telegram-ops-bot](https://github.com/sarvin-tech/telegram-ops-bot): Python (aiogram) Telegram bot that takes customer requests
+
+## Guides and case studies
+
+- [Build a WhatsApp booking bot in TypeScript with the Cloud API (no SDK)](https://sarvinbehyad.com/kits/guides/whatsapp-booking-bot-typescript/)
+- [WhatsApp and Telegram webhooks: verify them properly in Node.js](https://sarvinbehyad.com/kits/guides/whatsapp-telegram-webhook-security/)
+- [shipguard: a pre-launch security scanner, and what hand-checking every finding taught me](https://sarvinbehyad.com/work/shipguard/)
+- [Fawtara Forge: building and validating Oman PINT OM e-invoices in Node.js](https://sarvinbehyad.com/work/fawtara-forge/)
+
+## Optional
+
+- [ASAMENTIS](https://asamentis.com/): software company founded by Sarvin Behyad: WhatsApp AI front desk, Gulf e-invoicing integration, EU AI Act Article 50 marking
+- [GitHub](https://github.com/sarvin-tech)
+- [LinkedIn](https://www.linkedin.com/in/sarvin-the-automation-architect/)
